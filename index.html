@@ -1,287 +1,109 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>دوامي</title>
-<meta name="theme-color" content="#0e4f5c">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon-180.png"><link rel="manifest" href="assets/app.webmanifest">
-<style>
-@font-face{font-family:Alexandria;src:url(assets/alexandria-arabic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
-@font-face{font-family:Alexandria;src:url(assets/alexandria-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
-@font-face{font-family:Plex;src:url(assets/plex-arabic-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
-@font-face{font-family:Plex;src:url(assets/plex-arabic-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
-@font-face{font-family:Plex;src:url(assets/plex-latin-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
-@font-face{font-family:Plex;src:url(assets/plex-latin-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
-:root{--ink:#14213d;--mute:#53607a;--line:#c9d2e0;--ground:#e6ebf2;--paper:#fff;--head:#0e4f5c;--red:#c4202b;--work:#c8ebce;--rest:#dde2ea;--leave:#ffe07f;--sick:#f8bfce;--course:#ffc298;--trip:#d6ccf4;--home:#b9d9fb;color-scheme:light}
-*{box-sizing:border-box}
-body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.6 Plex,"Segoe UI",Tahoma,sans-serif}
-main{max-width:620px;margin:0 auto;padding:14px 12px 48px}
-h1,h2,.day b{font-family:Alexandria,Plex,sans-serif}
-h2{font-size:18px;font-weight:600;line-height:1.4;margin:0}
-p{margin:0}
-svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-button,input,.btn{font:inherit;color:inherit;min-height:44px}
-button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:6px;background:var(--paper);padding:6px 14px;cursor:pointer}
-input{border:1px solid #8b97ac;border-radius:6px;background:var(--paper);padding:6px 12px}
-button:focus-visible,input:focus-visible,.btn:focus-within,a:focus-visible{outline:3px solid #2f6fd0;outline-offset:2px}
-.main{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
-a{color:#1f56ad}[hidden]{display:none!important}
-.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.top img{width:44px;height:44px}.top h1{font-size:24px;font-weight:700;line-height:1.3;margin:0}
-.top button{margin-inline-start:auto;background:none;border-color:#9aa7bd}
-.file{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:0 4px 14px}
-.file>div{flex:1;min-width:190px}.file input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
-.small{font-size:14px;color:var(--mute)}
-/* The month: a sheet of a printed wall calendar */
-.sheet{background:var(--paper);border-radius:4px 4px 14px 14px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 5px 0 -2px #fff,0 6px 0 -2px var(--line)}
-.month{background:var(--head);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 8px}
-.month h2{font-size:clamp(24px,7.4vw,34px);font-weight:700;text-align:center;line-height:1.25}
-.month h2 span{display:block;font-size:16px;font-weight:500}
-.month button{background:none;border-color:transparent;padding:0;width:48px;height:48px}.month button svg{width:28px;height:28px}
-.month button:focus-visible{outline-color:#fff;outline-offset:-4px}
-[dir=rtl] .flip{transform:scaleX(-1)}
-.types{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:14px 10px 6px}
-.types button{flex-direction:column;gap:5px;justify-content:flex-start;padding:8px 3px;min-height:86px;font-size:13px;line-height:1.3;border-color:transparent}
-.types i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--c)}
-.types button[aria-pressed=true]{border:2px solid var(--ink);font-weight:600;padding:7px 2px}
-.hint{padding:4px 14px 12px}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line)}
-.cal>span{text-align:center;font-size:12.5px;color:var(--mute);padding:7px 0;border-bottom:1px solid var(--line)}
-.day{flex-direction:column;gap:0;min-height:58px;padding:4px 0;border:0;border-bottom:1px solid #fff;border-inline-end:1px solid #fff;border-radius:0;line-height:1.25;background:var(--c,#fff);position:relative}
-.day b{font-size:20px;font-weight:600}.day small{font-size:12px}
-.day:focus-visible{outline-offset:-3px;z-index:1}
-.N{--c:var(--leave)}.S{--c:var(--sick)}.L{--c:var(--course)}.P,.C{--c:var(--trip)}.WH{--c:var(--home)}.T5{--c:var(--work)}
-.F,.Y{--c:var(--rest);color:#465169}.H{--c:var(--red);color:#fff}
-.today{box-shadow:inset 0 0 0 3px var(--ink)}
-.tot{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:14px 8px 4px}
-.tot b{display:block;font-family:Alexandria,Plex,sans-serif;font-size:20px;font-weight:600;line-height:1.3}
-.end{padding:12px 14px 18px}.end button{width:100%;min-height:52px}#msg{position:fixed;z-index:5;inset-inline:12px;bottom:max(14px,env(safe-area-inset-bottom));max-width:480px;margin:0 auto;padding:12px 16px;border-radius:8px;background:var(--ink);color:#fff;font-weight:600;text-align:center;box-shadow:0 0 0 2px #fff}#msg:empty{display:none}
-.part{padding:26px 4px 0}
-.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.part .item b{color:var(--red)}
-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}form input[type=date]{flex:1 1 150px;min-width:0}form #an{flex:2 1 170px;min-width:0}
-.warn{display:flex;gap:9px;background:#fff0d2;color:#6f3d00;border-radius:6px;padding:9px 12px;font-size:15px;line-height:1.5}
-#check{margin-top:12px}
-dialog{border:0;border-radius:10px;padding:18px;width:min(560px,calc(100vw - 20px));max-height:90vh;color:var(--ink)}dialog::backdrop{background:#0d1629b3}
-dialog h2{font-size:21px;margin-bottom:10px}dialog>.warn{margin-bottom:8px}
-.rev{padding:12px 0;border-bottom:1px solid var(--line);display:grid;gap:6px}
-.pick{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;line-height:1.4}.pick input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--ink)}.pick span{display:block}
-.src{display:inline-flex;gap:6px;align-items:center;min-height:32px;justify-self:start}
-.acts{display:flex;gap:8px;margin-top:16px}.acts .main{flex:1}
-@media(min-width:600px){.types button{font-size:14px}.day{min-height:66px}}
-/* Computer: the calendar on the right, everything else on the left, in both languages */
-@media(min-width:900px){
-main{max-width:1120px;padding:20px 24px 48px;display:grid;column-gap:32px;grid-template:"top top" auto "file sheet" auto "hol sheet" auto "new sheet" 1fr/330px minmax(0,1fr);align-items:start}
-[dir=rtl] main{grid-template:"top top" auto "sheet file" auto "sheet hol" auto "sheet new" 1fr/minmax(0,1fr) 330px}
-.top{grid-area:top;margin-bottom:18px}.file{grid-area:file;padding:0 0 4px}.sheet{grid-area:sheet}.hol{grid-area:hol}.new{grid-area:new}
-.part{padding:24px 0 0}.file .btn{width:100%}.file>div{min-width:0}
-form input[type=date],form #an,form button{flex:1 1 100%}
-.month{padding:6px 8px}.types{padding-top:10px}.day{min-height:56px}.tot{padding-top:10px}
-}
-</style>
+<meta name="theme-color" content="#087e83">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="assets/app.webmanifest">
+<link rel="stylesheet" href="css/app.css?v=3">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- Icons: Lucide, ISC License -->
-<symbol id="i-tree-palm" viewBox="0 0 24 24"><path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4" /> <path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3" /> <path d="M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35" /> <path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14" /></symbol>
-<symbol id="i-thermometer" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0" /></symbol>
-<symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol>
-<symbol id="i-landmark" viewBox="0 0 24 24"><path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /></symbol>
-<symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /> <circle cx="7" cy="17" r="2" /> <path d="M9 17h6" /> <circle cx="17" cy="17" r="2" /></symbol>
-<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
-<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
-<symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /></symbol>
-<symbol id="i-file-spreadsheet" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M8 13h2" /> <path d="M14 13h2" /> <path d="M8 17h2" /> <path d="M14 17h2" /></symbol>
-<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol>
-<symbol id="i-calendar-plus" viewBox="0 0 24 24"><path d="M16 18h6" /> <path d="M16 2v3" /> <path d="M19 15v6" /> <path d="M21 11.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3" /> <path d="M3 9h18" /> <path d="M8 2v3" /></symbol>
-<symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol>
-<symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
-<symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol>
-<symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- Icons: Phosphor duotone, MIT License -->
+<symbol id="i-armchair" viewBox="0 0 256 256"><path d="M240,128a32,32,0,0,1-32,32v40a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V160a32,32,0,0,1,0-64V72A32,32,0,0,1,80,40h96a32,32,0,0,1,32,32V96A32,32,0,0,1,240,128Z" opacity=".32"/><path d="M216,88.8V72a40,40,0,0,0-40-40H80A40,40,0,0,0,40,72V88.8a40,40,0,0,0,0,78.4V200a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V167.2a40,40,0,0,0,0-78.4ZM80,48h96a24,24,0,0,1,24,24V88.8A40.07,40.07,0,0,0,168,128H88A40.07,40.07,0,0,0,56,88.8V72A24,24,0,0,1,80,48ZM208.39,152H208a8,8,0,0,0-8,8v40H56V160a8,8,0,0,0-8-8h-.39A24,24,0,1,1,72,128v40a8,8,0,0,0,16,0V144h80v24a8,8,0,0,0,16,0V128a24,24,0,1,1,24.39,24Z"/></symbol>
+<symbol id="i-arrow-square-out" viewBox="0 0 256 256"><path d="M184,80V208a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H176A8,8,0,0,1,184,80Z" opacity=".32"/><path d="M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z"/></symbol>
+<symbol id="i-briefcase" viewBox="0 0 256 256"><path d="M224,118.31V200a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V118.31h0A191.14,191.14,0,0,0,128,144,191.08,191.08,0,0,0,224,118.31Z" opacity=".32"/><path d="M104,112a8,8,0,0,1,8-8h32a8,8,0,0,1,0,16H112A8,8,0,0,1,104,112ZM232,72V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V72A16,16,0,0,1,40,56H80V48a24,24,0,0,1,24-24h48a24,24,0,0,1,24,24v8h40A16,16,0,0,1,232,72ZM96,56h64V48a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8ZM40,72v41.62A184.07,184.07,0,0,0,128,136a184,184,0,0,0,88-22.39V72ZM216,200V131.63A200.25,200.25,0,0,1,128,152a200.19,200.19,0,0,1-88-20.36V200H216Z"/></symbol>
+<symbol id="i-calendar-dots" viewBox="0 0 256 256"><path d="M216,48V88H40V48a8,8,0,0,1,8-8H208A8,8,0,0,1,216,48Z" opacity=".32"/><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-68-76a12,12,0,1,1-12-12A12,12,0,0,1,140,132Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,132ZM96,172a12,12,0,1,1-12-12A12,12,0,0,1,96,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,140,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,172Z"/></symbol>
+<symbol id="i-calendar-plus" viewBox="0 0 256 256"><path d="M216,48V88H40V48a8,8,0,0,1,8-8H208A8,8,0,0,1,216,48Z" opacity=".32"/><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-48-56a8,8,0,0,1-8,8H136v16a8,8,0,0,1-16,0V160H104a8,8,0,0,1,0-16h16V128a8,8,0,0,1,16,0v16h16A8,8,0,0,1,160,152Z"/></symbol>
+<symbol id="i-calendar-star" viewBox="0 0 256 256"><path d="M149.6,143.41,157.67,176,128,158.54,98.33,176l8.07-32.59L80,121.61l34.65-2.67L128,88l13.35,30.94L176,121.61Z" opacity=".32"/><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,176H48V48H72v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V208Zm-31.38-94.36-29.84-2.31-11.43-26.5a8,8,0,0,0-14.7,0l-11.43,26.5-29.84,2.31a8,8,0,0,0-4.47,14.14l22.52,18.59-6.86,27.71a8,8,0,0,0,11.82,8.81L128,167.82l25.61,15.07a8,8,0,0,0,11.82-8.81l-6.86-27.71,22.52-18.59a8,8,0,0,0-4.47-14.14Zm-32.11,23.6a8,8,0,0,0-2.68,8.09l3.5,14.12-13.27-7.81a8,8,0,0,0-8.12,0l-13.27,7.81,3.5-14.12a8,8,0,0,0-2.68-8.09l-11.11-9.18,14.89-1.15a8,8,0,0,0,6.73-4.8l6-13.92,6,13.92a8,8,0,0,0,6.73,4.8l14.89,1.15Z"/></symbol>
+<symbol id="i-car-profile" viewBox="0 0 256 256"><path d="M88,176a24,24,0,1,1-24-24A24,24,0,0,1,88,176Zm104-24a24,24,0,1,0,24,24A24,24,0,0,0,192,152ZM162.34,74.34A8,8,0,0,0,156.69,72H44.28a8,8,0,0,0-6.66,3.56L8,120H208Z" opacity=".32"/><path d="M240,112H211.31L168,68.69A15.86,15.86,0,0,0,156.69,64H44.28A16,16,0,0,0,31,71.12L1.34,115.56A8.07,8.07,0,0,0,0,120v48a16,16,0,0,0,16,16H33a32,32,0,0,0,62,0h66a32,32,0,0,0,62,0h17a16,16,0,0,0,16-16V128A16,16,0,0,0,240,112ZM44.28,80H156.69l32,32H23ZM64,192a16,16,0,1,1,16-16A16,16,0,0,1,64,192Zm128,0a16,16,0,1,1,16-16A16,16,0,0,1,192,192Zm48-24H223a32,32,0,0,0-62,0H95a32,32,0,0,0-62,0H16V128H240Z"/></symbol>
+<symbol id="i-caret-left" viewBox="0 0 256 256"><path d="M160,48V208L80,128Z" opacity=".32"/><path d="M163.06,40.61a8,8,0,0,0-8.72,1.73l-80,80a8,8,0,0,0,0,11.32l80,80A8,8,0,0,0,168,208V48A8,8,0,0,0,163.06,40.61ZM152,188.69,91.31,128,152,67.31Z"/></symbol>
+<symbol id="i-caret-right" viewBox="0 0 256 256"><path d="M176,128,96,208V48Z" opacity=".32"/><path d="M181.66,122.34l-80-80A8,8,0,0,0,88,48V208a8,8,0,0,0,13.66,5.66l80-80A8,8,0,0,0,181.66,122.34ZM104,188.69V67.31L164.69,128Z"/></symbol>
+<symbol id="i-check-circle" viewBox="0 0 256 256"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity=".32"/><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></symbol>
+<symbol id="i-file-xls" viewBox="0 0 256 256"><path d="M208,88H152V32Z" opacity=".32"/><path d="M156,208a8,8,0,0,1-8,8H120a8,8,0,0,1-8-8V152a8,8,0,0,1,16,0v48h20A8,8,0,0,1,156,208ZM92.65,145.49a8,8,0,0,0-11.16,1.86L68,166.24,54.51,147.35a8,8,0,1,0-13,9.3L58.17,180,41.49,203.35a8,8,0,0,0,13,9.3L68,193.76l13.49,18.89a8,8,0,0,0,13-9.3L77.83,180l16.68-23.35A8,8,0,0,0,92.65,145.49Zm98.94,25.82c-4-1.16-8.14-2.35-10.45-3.84-1.25-.82-1.23-1-1.12-1.9a4.54,4.54,0,0,1,2-3.67c4.6-3.12,15.34-1.73,19.82-.56a8,8,0,0,0,4.07-15.48c-2.11-.55-21-5.22-32.83,2.76a20.58,20.58,0,0,0-8.95,14.94c-2,15.89,13.65,20.42,23,23.12,12.06,3.49,13.12,4.92,12.78,7.59-.31,2.41-1.26,3.33-2.15,3.93-4.6,3.06-15.16,1.56-19.54.35A8,8,0,0,0,173.93,214a60.63,60.63,0,0,0,15.19,2c5.82,0,12.3-1,17.49-4.46a20.81,20.81,0,0,0,9.18-15.23C218,179,201.48,174.17,191.59,171.31ZM40,112V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v24a8,8,0,1,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0ZM160,80h28.68L160,51.31Z"/></symbol>
+<symbol id="i-graduation-cap" viewBox="0 0 256 256"><path d="M216,113.07v53.22a8,8,0,0,1-2,5.31c-11.3,12.59-38.9,36.4-86,36.4s-74.68-23.81-86-36.4a8,8,0,0,1-2-5.31V113.07L128,160Z" opacity=".32"/><path d="M251.76,88.94l-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V240a8,8,0,0,0,16,0V199.51a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12ZM128,200c-43.27,0-68.72-21.14-80-33.71V126.4l76.24,40.66a8,8,0,0,0,7.52,0L176,143.47v46.34C163.4,195.69,147.52,200,128,200Zm80-33.75a97.83,97.83,0,0,1-16,14.25V134.93l16-8.53ZM188,118.94l-.22-.13-56-29.87a8,8,0,0,0-7.52,14.12L171,128l-43,22.93L25,96,128,41.07,231,96Z"/></symbol>
+<symbol id="i-hard-hat" viewBox="0 0 256 256"><path d="M104,51.31V160H40V136A88,88,0,0,1,104,51.31Zm48,0V160h64V136A88,88,0,0,0,152,51.31Z" opacity=".32"/><path d="M224,152V136a96.37,96.37,0,0,0-64-90.51V40a16,16,0,0,0-16-16H112A16,16,0,0,0,96,40v5.49A96.37,96.37,0,0,0,32,136v16a16,16,0,0,0-16,16v24a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V168A16,16,0,0,0,224,152Zm-16-16v16H160V62.67A80.36,80.36,0,0,1,208,136ZM144,40V152H112V40ZM48,136A80.36,80.36,0,0,1,96,62.67V152H48Zm176,56H32V168H224v24Z"/></symbol>
+<symbol id="i-house-line" viewBox="0 0 256 256"><path d="M216,116.69V216H152V152H104v64H40V116.69l82.34-82.35a8,8,0,0,1,11.32,0Z" opacity=".32"/><path d="M240,208H224V136l2.34,2.34A8,8,0,0,0,237.66,127L139.31,28.68a16,16,0,0,0-22.62,0L18.34,127a8,8,0,0,0,11.32,11.31L32,136v72H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM48,120l80-80,80,80v88H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48Zm96,88H112V160h32Z"/></symbol>
+<symbol id="i-island" viewBox="0 0 256 256"><path d="M32,140a20,20,0,1,1,20,20A20,20,0,0,1,32,140Zm96,52c-64,0-104,32-104,32H232S192,192,128,192Z" opacity=".32"/><path d="M238.25,229A8,8,0,0,1,227,230.25c-.37-.3-38.82-30.25-99-30.25S29.36,230,29,230.26a8,8,0,0,1-10-12.51c1.63-1.3,38.52-30.26,98.29-33.45A119.94,119.94,0,0,1,114,146.37c1.74-21.71,10.92-50.63,43-72.48a66.19,66.19,0,0,0-15-1.87l-1.67,0c-19,.62-30.94,11.71-36.5,33.92A8,8,0,0,1,96,112a7.64,7.64,0,0,1-1.94-.24,8,8,0,0,1-5.82-9.7c9.25-36.95,33.11-45.42,51.5-46a81.48,81.48,0,0,1,21.68,2.45c-3.83-6.33-9.43-12.93-17.21-16.25-10-4.24-22.17-2.39-36.31,5.51a8,8,0,0,1-7.8-14c18.74-10.45,35.72-12.54,50.48-6.2,12.49,5.36,20.73,15.78,25.87,25,6.18-9.64,13.88-16.17,22.39-18.94,11.86-3.87,24.64-.72,38,9.37a8,8,0,0,1-9.64,12.76c-8.91-6.73-16.77-9.06-23.35-6.93-7.29,2.35-12.87,10-16.37,16.61A70.46,70.46,0,0,1,208,73.07c14.61,8.35,32,26.05,32,62.94a8,8,0,0,1-16,0c0-23.46-8.07-40-24-49a50.49,50.49,0,0,0-5.75-2.8,55.64,55.64,0,0,1,5.06,33.06,59.41,59.41,0,0,1-8.86,23.41,8,8,0,0,1-13.09-9.2c.74-1.09,16.33-24.38-3.26-49.37-27,15.21-41.89,37.25-44.16,65.59a104.27,104.27,0,0,0,3.83,36.44c62.65,1.81,101.52,32.33,103.2,33.66A8,8,0,0,1,238.25,229ZM24,140a28,28,0,1,1,28,28A28,28,0,0,1,24,140Zm16,0a12,12,0,1,0,12-12A12,12,0,0,0,40,140Z"/></symbol>
+<symbol id="i-mosque" viewBox="0 0 256 256"><path d="M208,128H48c0-64,80-72,80-104C128,56,208,64,208,128Z" opacity=".32"/><path d="M224,128a23.84,23.84,0,0,0-8,1.38V128c0-41.78-31.07-62.46-53.76-77.56C148.16,41.06,136,33,136,24a8,8,0,0,0-16,0c0,9-12.16,17.06-26.24,26.44C71.07,65.54,40,86.22,40,128v1.38A24,24,0,0,0,8,152v56a8,8,0,0,0,8,8H80a8,8,0,0,0,8-8V176a8,8,0,0,1,16,0v32a8,8,0,0,0,8,8h32a8,8,0,0,0,8-8V176a8,8,0,0,1,16,0v32a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V152A24,24,0,0,0,224,128ZM40,200H24V152a8,8,0,0,1,16,0ZM102.63,63.76c9.67-6.44,19-12.68,25.37-20,6.34,7.35,15.7,13.59,25.37,20,20,13.32,42.48,28.29,46.11,56.24h-143C60.15,92.05,82.6,77.08,102.63,63.76ZM200,200H184V176a24,24,0,0,0-48,0v24H120V176a24,24,0,0,0-48,0v24H56V136H200Zm32,0H216V152a8,8,0,0,1,16,0Z"/></symbol>
+<symbol id="i-shield-check" viewBox="0 0 256 256"><path d="M216,56v56c0,96-88,120-88,120S40,208,40,112V56a8,8,0,0,1,8-8H208A8,8,0,0,1,216,56Z" opacity=".32"/><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></symbol>
+<symbol id="i-thermometer" viewBox="0 0 256 256"><path d="M152,138V48a32,32,0,0,0-64,0v90a56,56,0,1,0,64,0Zm-32,70a24,24,0,1,1,24-24A24,24,0,0,1,120,208Z" opacity=".32"/><path d="M212,56a28,28,0,1,0,28,28A28,28,0,0,0,212,56Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,212,96Zm-84,57V88a8,8,0,0,0-16,0v65a32,32,0,1,0,16,0Zm-8,47a16,16,0,1,1,16-16A16,16,0,0,1,120,200Zm40-66V48a40,40,0,0,0-80,0v86a64,64,0,1,0,80,0Zm-40,98a48,48,0,0,1-27.42-87.4A8,8,0,0,0,96,138V48a24,24,0,0,1,48,0v90a8,8,0,0,0,3.42,6.56A48,48,0,0,1,120,232Z"/></symbol>
+<symbol id="i-translate" viewBox="0 0 256 256"><path d="M224,184H144l40-80ZM96,127.56h0A95.78,95.78,0,0,0,128,56H64A95.78,95.78,0,0,0,96,127.56Z" opacity=".32"/><path d="M247.15,212.42l-56-112a8,8,0,0,0-14.31,0l-21.71,43.43A88,88,0,0,1,108,126.93,103.65,103.65,0,0,0,135.69,64H160a8,8,0,0,0,0-16H104V32a8,8,0,0,0-16,0V48H32a8,8,0,0,0,0,16h87.63A87.7,87.7,0,0,1,96,116.35a87.74,87.74,0,0,1-19-31,8,8,0,1,0-15.08,5.34A103.63,103.63,0,0,0,84,127a87.55,87.55,0,0,1-52,17,8,8,0,0,0,0,16,103.46,103.46,0,0,0,64-22.08,104.18,104.18,0,0,0,51.44,21.31l-26.6,53.19a8,8,0,0,0,14.31,7.16L148.94,192h70.11l13.79,27.58A8,8,0,0,0,240,224a8,8,0,0,0,7.15-11.58ZM156.94,176,184,121.89,211.05,176Z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 256 256"><path d="M200,56V208a8,8,0,0,1-8,8H64a8,8,0,0,1-8-8V56Z" opacity=".32"/><path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z"/></symbol>
+<symbol id="i-user-circle" viewBox="0 0 256 256"><path d="M224,128a95.76,95.76,0,0,1-31.8,71.37A72,72,0,0,0,128,160a40,40,0,1,0-40-40,40,40,0,0,0,40,40,72,72,0,0,0-64.2,39.37h0A96,96,0,1,1,224,128Z" opacity=".32"/><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/></symbol>
+<symbol id="i-warning" viewBox="0 0 256 256"><path d="M215.46,216H40.54C27.92,216,20,202.79,26.13,192.09L113.59,40.22c6.3-11,22.52-11,28.82,0l87.46,151.87C236,202.79,228.08,216,215.46,216Z" opacity=".32"/><path d="M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z"/></symbol>
 </svg>
-<main>
-<header class="top"><img src="assets/icon.svg" alt=""><h1 data-t="app"></h1><button id="lang"><svg class="i" aria-hidden="true"><use href="#i-languages"/></svg><span></span></button></header>
-<div class="file"><svg class="i" aria-hidden="true"><use href="#i-file-spreadsheet"/></svg><div><b id="who"></b><p class="small" data-t="private"></p></div><label class="btn"><span id="pickT"></span><input id="tpl" type="file" accept=".xlsx"></label></div>
-<section class="sheet">
-<div class="month"><button id="prev"><svg class="i flip" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><h2 id="title" aria-live="polite"></h2><button id="next"><svg class="i flip" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
-<div class="types" id="types" role="group"></div><p class="small hint" data-t="hint"></p>
-<div class="cal" id="cal"></div><div class="tot" id="tot"></div>
-<div class="end"><button class="main" id="go"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-t="finish"></span></button><p id="msg" role="status"></p></div>
-</section>
-<section class="part hol"><h2 data-t="monthHol"></h2><div id="list"></div><div id="check"></div></section>
-<section class="part new"><h2 data-t="addTitle"></h2><form id="add"><input type="date" id="ad" required><input id="an"><button><svg class="i" aria-hidden="true"><use href="#i-calendar-plus"/></svg><span data-t="add"></span></button></form></section>
-</main>
-<dialog id="dlg" aria-labelledby="revT"><h2 id="revT"></h2><div id="warns"></div><div id="rev"></div>
-<div class="acts"><button class="main" id="yes"><svg class="i" aria-hidden="true"><use href="#i-circle-check"/></svg><span data-t="approve"></span></button><button id="noo" data-t="back"></button></div></dialog>
-<script src="lib/jszip.min.js"></script><script>document.write('<script src="holidays.js?t='+Date.now()+'"><\/script>')</script>
-<script>
-const $=id=>document.getElementById(id), D=window.HOLIDAYS||{items:[],unread:[]}
-const EN=['January','February','March','April','May','June','July','August','September','October','November','December']
-const TXT={
-ar:{app:'دوامي',other:'English',private:'يبقى الملف في هذا المتصفح فقط، ولا يُرسل إلى أي مكان.',noFile:'اختر تايم شيت سابقاً لك ليكون القالب',pick:'اختيار ملف',change:'تغيير الملف',
- prev:'الشهر السابق',next:'الشهر التالي',kinds:'نوع اليوم',hint:'اختر النوع ثم اضغط على اليوم. اضغط مرة ثانية للإلغاء.',finish:'إنهاء الشهر وتنزيل Excel',
- work:'أيام العمل',off:'بدون عمل',all:'المجموع',monthHol:'عطل هذا الشهر',none:'لا توجد عطل مسجلة في هذا الشهر.',addTitle:'إضافة عطلة يدوياً',add:'إضافة',date:'تاريخ العطلة',occ:'المناسبة',del:'حذف',
- never:'الفحص التلقائي لم يعمل بعد. تأكد من العطل بنفسك.',stopped:'الفحص التلقائي متوقف. قارن العطل بإعلانات مجلس الوزراء.',last:'آخر فحص للإعلانات: ',
- rev:'مراجعة عطل ',early:'الشهر لم ينتهِ بعد، وقد تُعلن عطلة جديدة قبل نهايته.',approve:'موافقة وتنزيل',back:'رجوع',
- single:'لم تُحسب تلقائياً: ذكرها مصدر واحد فقط. ضع علامة إذا كانت تشملك.',cancelled:'لم تُحسب تلقائياً: يوجد خبر عن إلغائها. ضع علامة إذا كانت تشملك.',limited:'لم تُحسب تلقائياً: الإعلان يخص محافظة أو فئة معينة. ضع علامة إذا كانت تشملك.',
- unread:'إعلان لم يستطع البرنامج تحديد تاريخه. إذا كان يشملك فأضف العطلة يدوياً.',src:'المصادر: ',open:'فتح المصدر',hol:'عطلة رسمية',manual:'عطلة مضافة يدوياً',
- blocked:'هذا اليوم عطلة، ولا تُحسب فيه إجازة أو دورة.',needFile:'اختر ملف التايم شيت أولاً.',badFile:'هذا الملف لا يطابق شكل التايم شيت المعروف.',done:'تم تنزيل الملف. راجعه قبل الإرسال.',fail:'تعذر إنشاء الملف. جرّب اختيار القالب من جديد.',noSave:'لم يستطع المتصفح حفظ التغييرات.',
- N:'إجازة اعتيادية',S:'إجازة مرضية',L:'دورة',P:'موفد إلى بغداد',C:'موفد خارج المحافظة',WH:'من البيت',T5:'في الموقع',
- months:['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'],
- days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],short:['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت']},
-en:{app:'Dawami',other:'العربية',private:'The file stays in this browser and is never sent anywhere.',noFile:'Choose one of your past timesheets as the template',pick:'Choose file',change:'Change file',
- prev:'Previous month',next:'Next month',kinds:'Type of day',hint:'Choose a type, then tap a day. Tap again to undo.',finish:'Finish month and download Excel',
- work:'Working days',off:'Days off',all:'Total',monthHol:'Holidays this month',none:'No holidays recorded this month.',addTitle:'Add a holiday yourself',add:'Add',date:'Holiday date',occ:'Occasion',del:'Delete',
- never:'The automatic check has not run yet. Confirm the holidays yourself.',stopped:'The automatic check has stopped. Compare the holidays with Council of Ministers announcements.',last:'Announcements last checked: ',
- rev:'Review holidays: ',early:'The month is not over yet. A new holiday may still be announced.',approve:'Approve and download',back:'Back',
- single:'Not counted automatically: only one source reported it. Tick it if it applies to you.',cancelled:'Not counted automatically: there is news that it was cancelled. Tick it if it applies to you.',limited:'Not counted automatically: the announcement covers one province or group. Tick it if it applies to you.',
- unread:'The app could not find the date in this announcement. If it applies to you, add the holiday yourself.',src:'Sources: ',open:'Open source',hol:'Public holiday',manual:'Holiday added by you',
- blocked:'This day is a holiday, so leave or a course does not count on it.',needFile:'Choose your timesheet file first.',badFile:'This file does not match the known timesheet layout.',done:'File downloaded. Check it before you send it.',fail:'The file could not be created. Try choosing the template again.',noSave:'The browser could not save your changes.',
- N:'Annual leave',S:'Sick leave',L:'Course',P:'Mission in Baghdad',C:'Mission outside Basra',WH:'Work from home',T5:'On site',
- months:EN,days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],short:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']}}
-// Same date every year
-const FIXED={'01-01':['رأس السنة الميلادية',"New Year's Day"],'01-06':['عيد الجيش','Army Day'],'03-16':['ذكرى جرائم النظام البائد','Remembrance of the former regime\'s crimes'],'03-21':['نوروز','Nowruz'],'05-01':['عيد العمال','Labour Day'],'10-03':['العيد الوطني','National Day'],'12-10':['يوم النصر','Victory Day']}
-// English names for announced occasions
-const OCC=[[/أيام السيادة/,'Sovereignty Days'],[/عطلة محلية في البصرة/,'Basra local holiday'],[/(?:وفاة|استشهاد) الرسول/,'Death of the Prophet'],[/النظام البائد/,"Remembrance of the former regime's crimes"],[/الكاظم|موسى بن جعفر/,'Martyrdom of Imam al-Kadhim'],[/ميلاد السيد المسيح|الميلاد المجيد|أعياد الميلاد/,'Christmas'],[/الفطر/,'Eid al-Fitr'],[/الأضحى|الاضحى/,'Eid al-Adha'],[/الغدير/,'Eid al-Ghadir'],[/المولد النبوي|ولادة النبي/,"Prophet's Birthday"],[/السنة الهجرية|العام الهجري/,'Islamic New Year'],[/عاشوراء|العاشر من (?:ال)?محرم/,'Ashura'],[/أربعينية|اربعينية/,'Arbaeen'],[/نوروز/,'Nowruz'],[/عيد الجيش|تأسيس الجيش/,'Army Day'],[/النصر/,'Victory Day'],[/رأس السنة/,"New Year's Day"],[/الأحوال الجوية|الأمطار|الحرارة/,'Weather closure']]
-const SRC={'مجلس الوزراء':'Council of Ministers','قناة الأمانة العامة لمجلس الوزراء':'Council of Ministers channel','محافظة كربلاء (موقع حكومي)':'Karbala Province (government site)','محافظة البصرة':'Basra Province','شفق نيوز':'Shafaq News','وكالة اخر الاخبار':'Last News Agency'}
-// icon, timesheet row, SGC payroll code
-const TYPES={N:['tree-palm',22,'N'],S:['thermometer',22,'S'],L:['graduation-cap',14,'L'],WH:['',15,'WH'],P:['landmark',17,'P'],C:['car',17,'C'],T5:['',14,'T5']}
-const PICK=['N','S','L','P','C'] // the types a person can choose; WH and T5 are filled in automatically
-const TRIP={P:1,C:1} // these also cover weekends and holidays
-let S={marks:{},ok:{},no:{},manual:{},tpl:null,tplName:'',lang:'ar'}
-try{S=Object.assign(S,JSON.parse(localStorage.getItem('dawami')||'{}'))}catch(e){}
-if(!TXT[S.lang])S.lang='ar'
-const t=k=>TXT[S.lang][k]
-const save=()=>{try{localStorage.setItem('dawami',JSON.stringify(S))}catch(e){say('noSave')}}
-let msg='',gone;const say=k=>{msg=k;$('msg').textContent=k?t(k):'';clearTimeout(gone);if(k)gone=setTimeout(()=>say(''),7000)}
-const now=new Date();let Y=now.getFullYear(),M=now.getMonth()+1,type='N'
-const key=(d,m=M,y=Y)=>`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`
-const TODAY=key(now.getDate(),now.getMonth()+1,now.getFullYear())
-const nDays=()=>new Date(Y,M,0).getDate()
-const wd=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c).getDay()}
-const nice=k=>{const[a,b,c]=k.split('-').map(Number);return`${t('days')[wd(k)]} ${c} ${t('months')[b-1]} ${a}`}
-const item=k=>D.items.find(i=>i.date===k)
-const nameOf=k=>{const en=S.lang==='en',f=FIXED[k.slice(5)];if(S.manual[k])return S.manual[k]===TXT.ar.manual?t('manual'):S.manual[k];if(f)return f[en?1:0]
- const i=item(k);if(!i)return t('hol')
- if(en)return(OCC.find(o=>o[0].test((i.name||'')+' '+i.text))||[0,t('hol')])[1]
- const m=i.text.match(/(?:بمناسبة|لمناسبة|تزامن[اًا]* مع)\s+(?:إحياء\s+)?([^،.,؛(]{3,70})/);return i.name||(m?m[1].trim():t('hol'))}
-// National announcements count by themselves. Limited ones (i.review) wait for the monthly review.
-function holiday(k){if(S.no[k])return null;const i=item(k)
- return S.manual[k]||FIXED[k.slice(5)]||(i&&(!i.review||S.ok[k]))?nameOf(k):null}
-const stale=()=>!D.lastCheck||Date.now()-Date.parse(D.lastCheck)>3*864e5
-const WH_FROM='2026-12-03' // Wednesday work-from-home decision
-const normal=k=>wd(k)===3&&k>=WH_FROM?'WH':'T5'
-// The type that applies to a day, or null for a weekend or holiday
-function kind(k){const m=PICK.includes(S.marks[k])?S.marks[k]:null
- if(TRIP[m])return m
- return[5,6].includes(wd(k))||holiday(k)?null:m||normal(k)}
-const code=k=>{const t=kind(k);return t?TYPES[t][2]:wd(k)===5?'F':wd(k)===6?'Y':'H'}
-const rowOf=k=>{const t=kind(k);return t?TYPES[t][1]:21}
-const el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e}
-const icon=n=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS('http://www.w3.org/2000/svg','use');s.setAttribute('class','i');s.setAttribute('aria-hidden','true');u.setAttribute('href','#i-'+n);s.append(u);return s}
-const warn=x=>el('p',{className:'warn'},icon('triangle-alert'),el('span',{textContent:x}))
-function draw(){
- const h=document.documentElement;h.lang=S.lang;h.dir=S.lang==='ar'?'rtl':'ltr';document.title=t('app')
- for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t)
- const L2=$('lang').querySelector('span');L2.textContent=t('other');L2.lang=S.lang==='ar'?'en':'ar'
- $('prev').setAttribute('aria-label',t('prev'));$('next').setAttribute('aria-label',t('next'));$('types').setAttribute('aria-label',t('kinds'))
- $('ad').setAttribute('aria-label',t('date'));$('an').setAttribute('aria-label',t('occ'));$('an').placeholder=t('occ')
- $('who').textContent=S.tpl?S.tplName:t('noFile');$('pickT').textContent=t(S.tpl?'change':'pick')
- $('title').replaceChildren(t('months')[M-1],el('span',{textContent:Y}))
- $('types').replaceChildren(...PICK.map(c=>{const ic=TYPES[c][0];const b=el('button',{className:c,onclick(){type=c;draw();$('types').querySelector('[aria-pressed=true]').focus()}},el('i',{},icon(ic)),el('span',{textContent:t(c)}));b.setAttribute('aria-pressed',type===c);return b}))
- const cells=t('short').map(x=>el('span',{textContent:x}))
- let sv=0
- for(let d=1;d<=nDays();d++){const k=key(d),c=code(k);if(rowOf(k)<20)sv++
-  const b=el('button',{className:'day '+(kind(k)||c)+(k===TODAY?' today':''),title:holiday(k)||'',onclick(){
-   const w=wd(k)
-   if(S.marks[k]===type)delete S.marks[k]
-   else if(!TRIP[type]&&(w===5||w===6||holiday(k))){if(S.marks[k])delete S.marks[k];else return say('blocked')}
-   else S.marks[k]=type
-   say('');save();draw();$('cal').querySelectorAll('button')[d-1].focus()}},el('b',{textContent:d}),el('small',{textContent:c}))
-  const q=kind(k);b.setAttribute('aria-label',[nice(k),q?t(q):holiday(k),c].filter(Boolean).join(S.lang==='ar'?'، ':', '));if(d===1)b.style.gridColumnStart=wd(k)+1;cells.push(b)}
- $('cal').replaceChildren(...cells)
- $('tot').replaceChildren(...[['work',sv],['off',nDays()-sv],['all',nDays()]].map(([a,n])=>el('div',{className:'small'},el('b',{textContent:n}),t(a))))
- const L=[];for(let d=1;d<=nDays();d++){const k=key(d);if(!holiday(k))continue
-  L.push(el('div',{className:'item'},el('div',{},el('b',{textContent:nameOf(k)}),el('p',{className:'small',textContent:nice(k)})),...(S.manual[k]?[el('button',{onclick(){delete S.manual[k];save();draw()}},icon('trash-2'),t('del'))]:[])))}
- $('list').replaceChildren(...(L.length?L:[el('p',{className:'small',textContent:t('none')})]))
- const at=D.lastCheck&&t('last')+new Date(D.lastCheck).toLocaleString(S.lang==='ar'?'ar-IQ-u-nu-latn':'en-GB',{dateStyle:'medium',timeStyle:'short'})
- $('check').replaceChildren(...(stale()?[warn(t(D.lastCheck?'stopped':'never'))]:[]),...(at?[el('p',{className:'small',textContent:at})]:[]))
- if(msg)say(msg)
-}
-$('lang').onclick=()=>{S.lang=S.lang==='ar'?'en':'ar';save();draw()}
-const step=n=>{M+=n;if(M<1){M=12;Y--}if(M>12){M=1;Y++}say('');draw()}
-$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1)
-$('add').onsubmit=e=>{e.preventDefault();const k=$('ad').value;S.manual[k]=$('an').value.trim()||TXT.ar.manual;delete S.no[k];[Y,M]=k.split('-').map(Number);save();e.target.reset();draw()}
-// One review for the whole month, just before the file is created
-function review(){
- const rows=[],arabic=x=>{const p=el('p',{className:'small',textContent:x,lang:'ar',dir:'rtl'});return p}
- for(let d=1;d<=nDays();d++){const k=key(d),w=wd(k),i=item(k);if(w===5||w===6||!(holiday(k)||S.no[k]||i))continue
-  const c=el('input',{type:'checkbox',checked:!!holiday(k)});c.dataset.k=k
-  const more=i&&!S.manual[k]&&!FIXED[k.slice(5)]
-  rows.push(el('div',{className:'rev'},el('label',{className:'pick'},c,el('span',{},el('b',{textContent:nameOf(k)}),el('span',{className:'small',textContent:nice(k)}))),
-   ...(i&&i.review?[warn(t(i.why)||t('limited'))]:[]),
-   ...(more?[arabic(i.text),...(i.sources&&i.sources.length?[el('p',{className:'small',textContent:t('src')+i.sources.map(x=>S.lang==='en'?SRC[x.name]||x.name:x.name).join(S.lang==='ar'?'، ':', ')})]:[]),
-    el('a',{className:'src',href:/^https?:/.test(i.source||'')?i.source:'https://cabinet.iq/ar',target:'_blank',rel:'noopener'},t('open'),icon('external-link'))]:[])))}
- for(const u of(D.unread||[]))if(u.published>=key(1)&&u.published<=key(nDays()))rows.push(el('div',{className:'rev'},warn(t('unread')),arabic(u.text)))
- $('revT').textContent=t('rev')+`${t('months')[M-1]} ${Y}`
- $('warns').replaceChildren(...(TODAY<key(nDays())?[warn(t('early'))]:[]),...(stale()?[warn(t('stopped'))]:[]))
- $('rev').replaceChildren(...(rows.length?rows:[el('p',{textContent:t('none')})]))
- $('dlg').showModal();$('dlg').scrollTop=0}
-function accept(){for(const c of $('rev').querySelectorAll('input')){const k=c.dataset.k,i=item(k)
-  if(c.checked){delete S.no[k];if(i&&i.review)S.ok[k]=1}else if(holiday(k)){S.no[k]=1;delete S.ok[k]}}
- save();draw()}
-const NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main',SH='xl/worksheets/sheet1.xml'
-const col=n=>(n>26?'A':'')+String.fromCharCode(65+(n-1)%26)
-async function open64(b){const z=await JSZip.loadAsync(b,{base64:true})
- const xml=async p=>new DOMParser().parseFromString(await z.file(p).async('string'),'application/xml')
- const doc=await xml(SH),ss=[...(await xml('xl/sharedStrings.xml')).getElementsByTagNameNS(NS,'si')].map(s=>[...s.getElementsByTagNameNS(NS,'t')].map(t=>t.textContent).join(''))
- const cells={};for(const c of doc.getElementsByTagNameNS(NS,'c'))cells[c.getAttribute('r')]=c
- const get=r=>{const c=cells[r],v=c&&c.getElementsByTagNameNS(NS,'v')[0];return v?(c.getAttribute('t')==='s'?ss[+v.textContent]:v.textContent):(c?c.textContent:'')}
- return{z,doc,cells,get,xml}}
-$('tpl').onchange=async e=>{const f=e.target.files[0];if(!f)return
- try{const b=await new Promise((r,j)=>{const x=new FileReader();x.onload=()=>r(x.result.split(',')[1]);x.onerror=j;x.readAsDataURL(f)})
-  const w=await open64(b)
-  if(!/Basrah/.test(w.get('A14'))||!/Work from home/i.test(w.get('A15'))||!/SGC coding/.test(w.get('A26')))throw 0
-  S.tpl=b;S.tplName=w.get('C9')||f.name;save();say('');draw()
- }catch(x){say('badFile')}e.target.value=''}
-async function build(){
- const w=await open64(S.tpl),{doc,cells}=w
- const put=(r,v)=>{const c=cells[r];if(!c){if(v==='')return;throw Error('missing '+r)};const f=[...c.children].find(x=>x.localName==='f')
-  if(!f)c.replaceChildren();else[...c.children].forEach(x=>x!==f&&x.remove())
-  c.removeAttribute('t');if(v==='')return
-  if(typeof v==='number'){c.append(Object.assign(doc.createElementNS(NS,'v'),{textContent:v}))}
-  else{c.setAttribute('t','inlineStr');const i=doc.createElementNS(NS,'is');i.append(Object.assign(doc.createElementNS(NS,'t'),{textContent:v}));c.append(i)}}
- put('AB5',EN[M-1]);put('AB7',Y)
- const tot={};for(let r=13;r<=23;r++)tot[r]=0
- for(let d=1;d<=31;d++){const L=col(d+2),on=d<=nDays(),c=on?code(key(d)):'',row=on?rowOf(key(d)):0
-  put(L+11,on?d:'')
-  for(const r of[13,14,15,16,17,18,21,22,23])put(L+r,r===row?1:'')
-  if(on)tot[row]++
-  put(L+19,on&&row<20?1:0);put(L+24,on&&row>20?1:0);put(L+26,c)}
- let a=0,b=0;for(const r of[13,14,15,16,17,18]){put('AH'+r,tot[r]);a+=tot[r]}for(const r of[21,22,23]){put('AH'+r,tot[r]);b+=tot[r]}
- put('AH19',a);put('AH24',b);put('AH25',a+b)
- if(a+b!==nDays())throw Error('total')
- // Add "S / Sick Leave" to the SGC codes table, under "N", when the template lacks it
- let added=false,n=0
- for(let r=28;r<=37;r++){const t=w.get('A'+r).trim();if(t==='S')n=-1;if(t==='N'&&n===0)n=r}
- if(n>0){const rows=[...doc.getElementsByTagNameNS(NS,'row')],src=rows.find(r=>+r.getAttribute('r')===n),copy=src.cloneNode(true)
-  const down=q=>q.replace(/([A-Z]+)(\d+)/g,(_,c,r)=>c+(+r>n?+r+1:r))
-  for(const r of rows){const i=+r.getAttribute('r');if(i>n){r.setAttribute('r',i+1);for(const c of r.children)c.setAttribute('r',down(c.getAttribute('r')))}}
-  copy.setAttribute('r',n+1);for(const c of copy.children){c.setAttribute('r',c.getAttribute('r').replace(/\d+/,n+1));cells['new'+c.getAttribute('r')]=c}
-  src.after(copy);put('newA'+(n+1),'S');put('newC'+(n+1),'Sick Leave')
-  const mc=doc.getElementsByTagNameNS(NS,'mergeCells')[0]
-  for(const m of[...mc.children]){const q=m.getAttribute('ref');m.setAttribute('ref',down(q));if(q===`A${n}:B${n}`||q===`C${n}:H${n}`){const x=m.cloneNode();x.setAttribute('ref',q.replaceAll(n,n+1));mc.append(x)}}
-  mc.setAttribute('count',mc.children.length)
-  const dm=doc.getElementsByTagNameNS(NS,'dimension')[0];if(dm)dm.setAttribute('ref',down(dm.getAttribute('ref')))
-  added=true}
- w.z.file(SH,new XMLSerializer().serializeToString(doc))
- const wb=await w.xml('xl/workbook.xml');const cp=wb.getElementsByTagNameNS(NS,'calcPr')[0];if(cp)cp.setAttribute('fullCalcOnLoad','1')
- if(added)for(const d of wb.getElementsByTagNameNS(NS,'definedName'))if(d.getAttribute('name')==='_xlnm.Print_Area')d.textContent=d.textContent.replace(/\$(\d+)$/,(_,r)=>'$'+(+r+1))
- w.z.file('xl/workbook.xml',new XMLSerializer().serializeToString(wb))
- return w.z.generateAsync({type:'blob',compression:'DEFLATE',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
-$('go').onclick=()=>S.tpl?review():say('needFile')
-$('noo').onclick=()=>$('dlg').close()
-$('yes').onclick=async()=>{accept();$('dlg').close()
- try{const u=URL.createObjectURL(await build());el('a',{href:u,download:`${S.tplName.replace(/[^\p{L}\d ._-]/gu,'')} Timesheet ${EN[M-1]} ${Y}.xlsx`}).click();setTimeout(()=>URL.revokeObjectURL(u),6e4);say('done')}
- catch(e){console.error(e);say('fail')}}
-draw()
-</script></body></html>
+
+<div class="page">
+  <header class="brand">
+    <img src="assets/icon.svg" alt="">
+    <div><h1 data-t="app"></h1><p class="muted" data-t="tagline"></p></div>
+    <button type="button" class="button" id="language"><svg class="icon" aria-hidden="true"><use href="#i-translate"/></svg><span id="languageName"></span></button>
+  </header>
+
+  <section class="panel card person-panel" data-label="employee">
+    <div class="person">
+      <span class="avatar empty" id="avatar"><svg class="icon" aria-hidden="true"><use href="#i-user-circle"/></svg><span id="initials"></span></span>
+      <div><strong id="employeeName" dir="auto"></strong><span class="muted" id="employeeTitle" dir="auto"></span></div>
+    </div>
+    <dl id="employeeFacts"></dl>
+    <label class="button" id="fileButton"><svg class="icon" aria-hidden="true"><use href="#i-file-xls"/></svg><span id="fileLabel"></span><input id="file" type="file" accept=".xlsx"></label>
+    <p class="privacy"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg><span data-t="private"></span></p>
+  </section>
+
+  <main>
+    <h2 class="hidden-title" id="monthTitle" aria-live="polite"></h2>
+    <div class="toolbar">
+      <button type="button" class="icon-button" id="previous" data-label="prev"><svg class="icon flip" aria-hidden="true"><use href="#i-caret-left"/></svg></button>
+      <button type="button" class="icon-button" id="next" data-label="next"><svg class="icon flip" aria-hidden="true"><use href="#i-caret-right"/></svg></button>
+      <div class="selects"><select id="month" data-label="month"></select><select id="year" data-label="year"></select></div>
+      <button type="button" class="button" id="today" data-t="today"></button>
+    </div>
+    <div id="types" role="group" data-label="kinds"></div>
+    <p class="muted" id="hint"></p>
+    <section class="card calendar-card">
+      <div id="calendar" role="group" aria-labelledby="monthTitle"></div>
+      <div id="details" aria-live="polite"></div>
+      <h2 class="legend-title" data-t="legend"></h2>
+      <ul id="legend" data-label="legend"></ul>
+    </section>
+    <div class="summary">
+      <div id="statistics"></div>
+      <div class="export"><button type="button" class="button primary" id="export"><svg class="icon" aria-hidden="true"><use href="#i-file-xls"/></svg><span data-t="finish"></span></button><p class="muted" data-t="finishNote"></p></div>
+    </div>
+  </main>
+
+  <section class="panel card holidays-panel">
+    <h2><svg class="icon" aria-hidden="true"><use href="#i-calendar-star"/></svg><span data-t="monthHol"></span></h2>
+    <ul id="holidays"></ul>
+    <div id="check"></div>
+  </section>
+
+  <section class="panel card manage-panel">
+    <h2><svg class="icon" aria-hidden="true"><use href="#i-calendar-plus"/></svg><span data-t="addTitle"></span></h2>
+    <p class="muted" data-t="addHelp"></p>
+    <form id="addHoliday">
+      <input type="date" id="holidayDate" required data-label="date">
+      <input id="occasion" data-label="occ">
+      <button class="button"><span data-t="add"></span></button>
+    </form>
+  </section>
+</div>
+
+<dialog id="review" aria-labelledby="reviewTitle">
+  <header><h2 id="reviewTitle"></h2></header>
+  <div id="reviewBody"><div id="reviewWarnings"></div><div id="reviewList"></div></div>
+  <footer><button type="button" class="button primary" id="reviewAccept"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg><span data-t="approve"></span></button><button type="button" class="button" id="reviewBack" data-t="back"></button></footer>
+</dialog>
+<p id="message" role="status"></p>
+
+<script src="lib/jszip.min.js"></script>
+<script>document.write('<script src="holidays.js?t=' + Date.now() + '"><\/script>')</script>
+<script src="js/text.js?v=3"></script>
+<script src="js/rules.js?v=3"></script>
+<script src="js/excel.js?v=3"></script>
+<script src="js/app.js?v=3"></script>
+</body>
+</html>

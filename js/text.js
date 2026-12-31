@@ -1,0 +1,79 @@
+// Interface text in both languages.
+const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+
+const TEXT = {
+  ar: {
+    app: 'دوامي', tagline: 'الدوام والإجازات', other: 'English', switchTo: 'Switch to English',
+    // employee
+    employee: 'الموظف', noFile: 'لا يوجد ملف بعد', noFileHelp: 'اختر تايم شيت سابقاً لك ليكون القالب.', pick: 'اختيار ملف', change: 'تغيير الملف',
+    empNo: 'رقم الموظف', igg: 'IGG', project: 'المشروع', private: 'يبقى الملف في هذا المتصفح فقط، ولا يُرسل إلى أي مكان.',
+    // calendar
+    prev: 'الشهر السابق', next: 'الشهر التالي', today: 'اليوم', month: 'الشهر', year: 'السنة', kinds: 'نوع الإجازة',
+    hint: 'اختر نوعاً ثم اضغط على اليوم. اضغط مرة ثانية للإلغاء.', hintNone: 'لم تختر نوعاً. الضغط على اليوم يعرض تفاصيله فقط.', legend: 'دليل الألوان',
+    // day details
+    code: 'الرمز', row: 'الصف في التايم شيت', remove: 'إزالة الإجازة', pickDay: 'اضغط على أي يوم لعرض تفاصيله.', announcement: 'نص الإعلان',
+    rows: { 14: 'دوام في البصرة', 15: 'عمل من البيت', 17: 'مهمة', 21: 'عطلة نهاية الأسبوع / رسمية', 22: 'إجازة' },
+    // statistics
+    work: 'أيام العمل', off: 'أيام بدون عمل', all: 'مجموع الأيام', allNote: 'أيام الشهر', finish: 'تنزيل Excel', finishNote: 'تراجع العطل أولاً، ثم يُنزَّل الملف.',
+    // holidays
+    monthHol: 'العطل الرسمية', none: 'لا توجد عطل مسجلة في هذا الشهر.', addTitle: 'إدارة العطل', addHelp: 'أضف عطلة وصلكم بها كتاب رسمي.', add: 'إضافة عطلة', date: 'تاريخ العطلة', occ: 'المناسبة', del: 'حذف',
+    never: 'الفحص التلقائي لم يعمل بعد. تأكد من العطل بنفسك.', stopped: 'الفحص التلقائي متوقف. قارن العطل بإعلانات مجلس الوزراء.', last: 'آخر فحص: ',
+    // monthly review
+    rev: 'مراجعة عطل ', early: 'الشهر لم ينتهِ بعد، وقد تُعلن عطلة جديدة قبل نهايته.', approve: 'موافقة وتنزيل', back: 'رجوع',
+    single: 'لم تُحسب تلقائياً: ذكرها مصدر واحد فقط. ضع علامة إذا كانت تشملك.', cancelled: 'لم تُحسب تلقائياً: يوجد خبر عن إلغائها. ضع علامة إذا كانت تشملك.', limited: 'لم تُحسب تلقائياً: الإعلان يخص محافظة أو فئة معينة. ضع علامة إذا كانت تشملك.',
+    notCounted: 'عطلة غير محسوبة. تستطيع اعتمادها في مراجعة نهاية الشهر.',
+    unread: 'إعلان لم يستطع البرنامج تحديد تاريخه. إذا كان يشملك فأضف العطلة يدوياً.', src: 'المصادر: ', open: 'فتح المصدر', hol: 'عطلة رسمية', manual: 'عطلة مضافة يدوياً',
+    // messages
+    blocked: 'هذا اليوم عطلة، ولا تُحسب فيه إجازة أو دورة.', needFile: 'اختر ملف التايم شيت أولاً.', badFile: 'هذا الملف لا يطابق شكل التايم شيت المعروف.',
+    done: 'تم تنزيل الملف. راجعه قبل الإرسال.', fail: 'تعذر إنشاء الملف. جرّب اختيار القالب من جديد.', noSave: 'لم يستطع المتصفح حفظ التغييرات.',
+    // day types: full name, then the short name used inside a calendar cell
+    N: ['إجازة اعتيادية', 'اعتيادية'], S: ['إجازة مرضية', 'مرضية'], L: ['دورة', 'دورة'], P: ['موفد إلى بغداد', 'بغداد'], C: ['موفد خارج المحافظة', 'خارج المحافظة'],
+    WH: ['عمل من البيت', 'من البيت'], T5: ['دوام في الموقع', 'دوام'], F: ['الجمعة', 'عطلة أسبوعية'], Y: ['السبت', 'عطلة أسبوعية'], H: ['عطلة رسمية', 'عطلة رسمية'], weekend: 'الجمعة والسبت',
+    count: { work: 'الموقع', home: 'البيت', course: 'دورة', mission: 'إيفاد', weekend: 'أسبوعية', holiday: 'رسمية', leave: 'إجازة' },
+    months: ['كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران', 'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني', 'كانون الأول'],
+    days: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'], short: ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'],
+  },
+  en: {
+    app: 'Dawami', tagline: 'Attendance & leave', other: 'العربية', switchTo: 'التبديل إلى العربية',
+    employee: 'Employee', noFile: 'No file yet', noFileHelp: 'Choose one of your past timesheets as the template.', pick: 'Choose file', change: 'Change file',
+    empNo: 'Employee no.', igg: 'IGG', project: 'Project', private: 'The file stays in this browser and is never sent anywhere.',
+    prev: 'Previous month', next: 'Next month', today: 'Today', month: 'Month', year: 'Year', kinds: 'Leave type',
+    hint: 'Choose a type, then select a day. Select it again to undo.', hintNone: 'No type chosen. Selecting a day only shows its details.', legend: 'Color guide',
+    code: 'Code', row: 'Timesheet row', remove: 'Remove leave', pickDay: 'Select any day to see its details.', announcement: 'Announcement',
+    rows: { 14: 'Service day in Basrah', 15: 'Work from home', 17: 'Mission trip', 21: 'Weekend / public holiday', 22: 'Leave' },
+    work: 'Working days', off: 'Days off', all: 'Total days', allNote: 'Days in the month', finish: 'Export to Excel', finishNote: 'You review the holidays before it downloads.',
+    monthHol: 'Official holidays', none: 'No holidays recorded this month.', addTitle: 'Holiday management', addHelp: 'Add a holiday you received an official letter for.', add: 'Add holiday', date: 'Holiday date', occ: 'Occasion', del: 'Delete',
+    never: 'The automatic check has not run yet. Confirm the holidays yourself.', stopped: 'The automatic check has stopped. Compare the holidays with Council of Ministers announcements.', last: 'Last checked: ',
+    rev: 'Review holidays: ', early: 'The month is not over yet. A new holiday may still be announced.', approve: 'Approve and download', back: 'Back',
+    single: 'Not counted automatically: only one source reported it. Tick it if it applies to you.', cancelled: 'Not counted automatically: there is news that it was cancelled. Tick it if it applies to you.', limited: 'Not counted automatically: the announcement covers one province or group. Tick it if it applies to you.',
+    notCounted: 'This holiday is not counted. You can accept it in the month-end review.',
+    unread: 'The app could not find the date in this announcement. If it applies to you, add the holiday yourself.', src: 'Sources: ', open: 'Open source', hol: 'Public holiday', manual: 'Holiday added by you',
+    blocked: 'This day is a holiday, so leave or a course does not count on it.', needFile: 'Choose your timesheet file first.', badFile: 'This file does not match the known timesheet layout.',
+    done: 'File downloaded. Check it before you send it.', fail: 'The file could not be created. Try choosing the template again.', noSave: 'The browser could not save your changes.',
+    N: ['Annual leave', 'Annual'], S: ['Sick leave', 'Sick'], L: ['Course', 'Course'], P: ['Mission in Baghdad', 'Baghdad'], C: ['Mission outside Basra', 'Outside Basra'],
+    WH: ['Work from home', 'Home'], T5: ['On site', 'On site'], F: ['Friday', 'Weekend'], Y: ['Saturday', 'Weekend'], H: ['Official holiday', 'Holiday'], weekend: 'Weekend',
+    count: { work: 'on site', home: 'home', course: 'course', mission: 'mission', weekend: 'weekend', holiday: 'holiday', leave: 'leave' },
+    months: MONTHS_EN, days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], short: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+  },
+}
+
+// Holidays with the same date every year: [Arabic, English]
+const FIXED = {
+  '01-01': ['رأس السنة الميلادية', "New Year's Day"], '01-06': ['عيد الجيش', 'Army Day'], '03-16': ['ذكرى جرائم النظام البائد', "Remembrance of the former regime's crimes"],
+  '03-21': ['نوروز', 'Nowruz'], '05-01': ['عيد العمال', 'Labour Day'], '10-03': ['العيد الوطني', 'National Day'], '12-10': ['يوم النصر', 'Victory Day'],
+}
+
+// English names for announced occasions
+const OCCASIONS = [
+  [/أيام السيادة/, 'Sovereignty Days'], [/عطلة محلية في البصرة/, 'Basra local holiday'], [/(?:وفاة|استشهاد) الرسول/, 'Death of the Prophet'],
+  [/النظام البائد/, "Remembrance of the former regime's crimes"], [/الكاظم|موسى بن جعفر/, 'Martyrdom of Imam al-Kadhim'],
+  [/ميلاد السيد المسيح|الميلاد المجيد|أعياد الميلاد/, 'Christmas'], [/الفطر/, 'Eid al-Fitr'], [/الأضحى|الاضحى/, 'Eid al-Adha'], [/الغدير/, 'Eid al-Ghadir'],
+  [/المولد النبوي|ولادة النبي/, "Prophet's Birthday"], [/السنة الهجرية|العام الهجري/, 'Islamic New Year'], [/عاشوراء|العاشر من (?:ال)?محرم/, 'Ashura'],
+  [/أربعينية|اربعينية/, 'Arbaeen'], [/نوروز/, 'Nowruz'], [/عيد الجيش|تأسيس الجيش/, 'Army Day'], [/النصر/, 'Victory Day'], [/رأس السنة/, "New Year's Day"],
+  [/الأحوال الجوية|الأمطار|الحرارة/, 'Weather closure'],
+]
+
+const SOURCE_NAMES = {
+  'مجلس الوزراء': 'Council of Ministers', 'قناة الأمانة العامة لمجلس الوزراء': 'Council of Ministers channel', 'محافظة كربلاء (موقع حكومي)': 'Karbala Province (government site)',
+  'محافظة البصرة': 'Basra Province', 'شفق نيوز': 'Shafaq News', 'وكالة اخر الاخبار': 'Last News Agency',
+}
