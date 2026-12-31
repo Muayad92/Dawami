@@ -1,5 +1,5 @@
 window.HOLIDAYS = {
-  "lastCheck": "2026-12-31T09:12:25.621Z",
+  "lastCheck": "2026-12-31T09:19:18.114Z",
   "unread": [],
   "items": [
     {
