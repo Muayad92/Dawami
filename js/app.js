@@ -80,6 +80,8 @@ function drawTypes(keys) {
       count > 0 && el('span', { className: 'type-count', textContent: count }))
   }))
   $('hint').textContent = t(tool ? 'hint' : 'hintNone')
+  $('hint').classList.toggle('optional', !!tool) // computers show it only when no type is chosen
+  $('types').title = t('hint')
 }
 
 function drawCalendar(keys) {
@@ -101,8 +103,10 @@ function drawCalendar(keys) {
 
 function drawDetails() {
   const box = $('details'), k = selected
+  box.parentElement.classList.remove('special')
   if (!k || !k.startsWith(dateKey(year, month, 1).slice(0, 7))) return box.replaceChildren(el('p', { className: 'muted', textContent: t('pickDay') }))
   const type = dayType(k), code = dayCode(k), hol = holiday(k), item = announced(k)
+  box.parentElement.classList.toggle('special', PICK.includes(type) || !!hol || !!item)
   const name = type ? t(type)[0] : hol || t(code)[0]
   const picked = type ? TYPES[type][0] : code === 'H' ? 'calendar-star' : 'armchair'
   box.replaceChildren(...[

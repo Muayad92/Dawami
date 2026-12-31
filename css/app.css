@@ -211,19 +211,23 @@ dialog footer{display:flex;gap:8px;padding:14px 20px;border-top:1px solid var(--
   .calendar-card{display:flex;flex-direction:column;padding:12px 16px}
   #calendar{flex:1;gap:6px;grid-template-rows:auto;grid-auto-rows:minmax(52px,1fr)}
   .weekday{font-size:13px;padding:0 0 2px}
-  .day{height:auto;padding:5px 10px;grid-template:auto 1fr/1fr auto;justify-items:start;align-items:start;text-align:start}
-  .day .number{font-size:18px}.day .code{font-size:12px;line-height:1.7}
-  .day .label{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;grid-column:1/-1;align-self:end;font-size:12.5px;font-weight:500;line-height:1.4;color:var(--ink)}
-  .day.today .number{margin-inline-start:-4px;text-align:center}
-  /* one fixed-height line, so choosing a day never moves the calendar */
-  #details{flex-wrap:nowrap;height:58px;min-height:0;padding:6px 12px;gap:18px}
+  /* one number and one short line: the code on usual days, the name on leave and holidays */
+  .day{height:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px 8px}
+  .day .number{font-size:21px;line-height:1.25}.day .code{font-size:12px;font-weight:500;line-height:1.35}
+  .day:is(.H,.N,.S,.L,.P,.C) .code{display:none}
+  .day:is(.H,.N,.S,.L,.P,.C) .label{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;max-width:100%;font-size:12.5px;font-weight:600;line-height:1.35;text-align:center;color:var(--ink)}
+  .day.today .number{min-width:34px}
+  #hint.optional{display:none}
+  /* one line under the calendar: the color guide, or the details of a chosen leave day or holiday */
+  #details,#legend{height:46px;margin-top:10px}
+  .calendar-card:not(.special) #details,.calendar-card.special #legend,#details dl{display:none}
+  #details{flex-wrap:nowrap;min-height:0;padding:0 12px;gap:14px}#details .type-icon{width:32px;height:32px}#details>.button{min-height:36px;margin-inline-start:auto}.details-main{display:flex;align-items:baseline;gap:12px}
   #details>.button{flex:none;white-space:nowrap}
   .details-main{flex:none}.details-main strong{max-width:270px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #details dl{margin-inline-start:auto;flex:none}
   .details-more{flex:0 1 auto;display:flex;align-items:center;gap:14px;min-width:0;padding:0;border:0}
   .details-more .quote{flex:0 1 auto;min-width:60px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.details-more .sources{display:none}.details-more .source{flex:none}.details-more .warning{flex:none;max-width:300px;padding:3px 10px;font-size:12.5px;line-height:1.35}
   .legend-title,.full{display:none}.brief{display:inline}
-  #legend{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin-top:10px;padding-bottom:0}
+  #legend{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px clamp(12px,1.9vw,34px);padding:0}
   .summary{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(220px,1.1fr);gap:12px}
   .stat{padding:9px 16px;align-items:center}
   .stat-icon{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:var(--radius-m);background:var(--teal-soft);color:var(--teal-dark)}.stat-icon .icon{width:26px;height:26px}
@@ -232,9 +236,9 @@ dialog footer{display:flex;gap:8px;padding:14px 20px;border-top:1px solid var(--
 }
 /* short windows: tighten everything so the month still fits */
 @media(min-width:1024px) and (max-height:800px){.panel{padding-block:11px}.manage-panel>.muted{display:none}.privacy{margin-top:7px}#employeeFacts{margin:9px 0}}
-@media(min-width:1024px) and (max-height:700px){main{padding-block:9px 10px;gap:9px}#calendar{gap:5px;grid-auto-rows:minmax(46px,1fr)}.day{padding:2px 10px}.calendar-card{padding-block:8px}#details{height:52px;margin-top:8px}#legend{margin-top:7px}.stat{padding-block:5px}.type{min-height:52px;padding-block:5px}}
+@media(min-width:1024px) and (max-height:700px){main{padding-block:9px 10px;gap:9px}#calendar{gap:5px;grid-auto-rows:minmax(46px,1fr)}.day{padding:0 8px}.calendar-card{padding-block:8px}#details,#legend{height:40px;margin-top:6px}.stat{padding-block:5px}.type{min-height:52px;padding-block:5px}}
 /* room for two lines of a long holiday name */
-@media(min-width:1024px) and (min-height:800px){.day{padding:8px 12px}.day.H .label{-webkit-line-clamp:2}}
-@media(min-width:1600px) and (min-height:800px){.day .number{font-size:22px}.day .code{font-size:13.5px}.day .label{font-size:14.5px}.weekday{font-size:14.5px}.type{min-height:66px}.type-name{font-size:15.5px}#legend{font-size:14px}.stat{padding-block:13px}.stat strong{font-size:34px}}
+@media(min-width:1024px) and (min-height:800px){.day .number{font-size:25px}.day:is(.H,.N) .label{-webkit-line-clamp:2}}
+@media(min-width:1600px) and (min-height:800px){.day .number{font-size:30px}.day .code{font-size:14px}.day:is(.H,.N,.S,.L,.P,.C) .label{font-size:14.5px}.weekday{font-size:14.5px}.type{min-height:66px}.type-name{font-size:15.5px}#legend{font-size:14px}.stat{padding-block:13px}.stat strong{font-size:34px}}
 @media(min-width:1024px) and (max-width:1240px){.type{padding:8px}.type-name{font-size:13px}.stat-icon{display:none}main{padding-inline:16px}#hint{font-size:12px;margin-inline-start:120px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
