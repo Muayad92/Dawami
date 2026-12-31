@@ -20,8 +20,8 @@
 /* one tint / ink pair per kind of day, used by cells, cards, legend and details */
 .T5{--tint:#e0f3e6;--edge:#c2e3cd;--ink:#1d6638}
 .WH{--tint:#dcebfc;--edge:#bcd6f3;--ink:#1a5795}
-.F,.Y{--tint:#edf0f3;--edge:#dfe4e9;--ink:#5b6872}
-.H{--tint:#c8372d;--edge:#c8372d;--ink:#fff}
+.F,.Y{--tint:#d5dae0;--edge:#c3cad2;--ink:#4a5663}
+.H{--tint:#f7cbc5;--edge:#eba9a1;--ink:#8c2219}
 .N{--tint:#ffeeb3;--edge:#eed57d;--ink:#775200}
 .S{--tint:#fbdfea;--edge:#f0bfd2;--ink:#9b2459}
 .L{--tint:#ffdcc4;--edge:#f3bf9c;--ink:#96400b}
@@ -39,8 +39,8 @@
 }
 [data-theme=dark] .T5{--tint:#183728;--edge:#27553b;--ink:#94dfb0}
 [data-theme=dark] .WH{--tint:#17324f;--edge:#28537f;--ink:#a3ccf7}
-[data-theme=dark] :is(.F,.Y){--tint:#1f2a38;--edge:#2c3949;--ink:#9eacba}
-[data-theme=dark] .H{--tint:#b3352c;--edge:#b3352c;--ink:#fff}
+[data-theme=dark] :is(.F,.Y){--tint:#364250;--edge:#475564;--ink:#bcc6d0}
+[data-theme=dark] .H{--tint:#5f2d2a;--edge:#8d443e;--ink:#ffbfb8}
 [data-theme=dark] .N{--tint:#4a3b0e;--edge:#715b18;--ink:#f7d970}
 [data-theme=dark] .S{--tint:#4a2233;--edge:#74384f;--ink:#f8b0ca}
 [data-theme=dark] .L{--tint:#4d2c12;--edge:#77471c;--ink:#ffbf90}
@@ -132,7 +132,7 @@ main{display:grid;gap:12px;min-width:0;grid-template-columns:minmax(0,1fr)}
 .day .number{font-size:17px;font-weight:600;line-height:1.2;color:var(--heading)}
 .day .code{font-size:11.5px;font-weight:600;line-height:1.2;color:var(--ink)}
 .day .label{display:none}
-.day.H,.day.H .number{color:#fff}.day.H:hover{border-color:#8f2019}
+.day.H .number{color:var(--ink)}
 .day:is(.F,.Y) .number{color:var(--ink)}
 .day.today .number{min-width:27px;padding:1px 4px;border-radius:14px;background:var(--primary);color:#fff}
 .day.waiting{border:1px dashed #c8372d}
