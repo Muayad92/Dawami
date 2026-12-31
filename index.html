@@ -69,6 +69,15 @@ dialog h2{font-size:21px;margin-bottom:10px}dialog>.warn{margin-bottom:8px}
 .src{display:inline-flex;gap:6px;align-items:center;min-height:32px;justify-self:start}
 .acts{display:flex;gap:8px;margin-top:16px}.acts .main{flex:1}
 @media(min-width:600px){.types button{font-size:14px}.day{min-height:66px}}
+/* Computer: the calendar on the right, everything else on the left, in both languages */
+@media(min-width:900px){
+main{max-width:1120px;padding:20px 24px 48px;display:grid;column-gap:32px;grid-template:"top top" auto "file sheet" auto "hol sheet" auto "new sheet" 1fr/330px minmax(0,1fr);align-items:start}
+[dir=rtl] main{grid-template:"top top" auto "sheet file" auto "sheet hol" auto "sheet new" 1fr/minmax(0,1fr) 330px}
+.top{grid-area:top;margin-bottom:18px}.file{grid-area:file;padding:0 0 4px}.sheet{grid-area:sheet}.hol{grid-area:hol}.new{grid-area:new}
+.part{padding:24px 0 0}.file .btn{width:100%}.file>div{min-width:0}
+form input[type=date],form #an,form button{flex:1 1 100%}
+.month{padding:6px 8px}.types{padding-top:10px}.day{min-height:56px}.tot{padding-top:10px}
+}
 </style>
 </head>
 <body>
@@ -98,8 +107,8 @@ dialog h2{font-size:21px;margin-bottom:10px}dialog>.warn{margin-bottom:8px}
 <div class="cal" id="cal"></div><div class="tot" id="tot"></div>
 <div class="end"><button class="main" id="go"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-t="finish"></span></button><p id="msg" role="status"></p></div>
 </section>
-<section class="part"><h2 data-t="monthHol"></h2><div id="list"></div><div id="check"></div></section>
-<section class="part"><h2 data-t="addTitle"></h2><form id="add"><input type="date" id="ad" required><input id="an"><button><svg class="i" aria-hidden="true"><use href="#i-calendar-plus"/></svg><span data-t="add"></span></button></form></section>
+<section class="part hol"><h2 data-t="monthHol"></h2><div id="list"></div><div id="check"></div></section>
+<section class="part new"><h2 data-t="addTitle"></h2><form id="add"><input type="date" id="ad" required><input id="an"><button><svg class="i" aria-hidden="true"><use href="#i-calendar-plus"/></svg><span data-t="add"></span></button></form></section>
 </main>
 <dialog id="dlg" aria-labelledby="revT"><h2 id="revT"></h2><div id="warns"></div><div id="rev"></div>
 <div class="acts"><button class="main" id="yes"><svg class="i" aria-hidden="true"><use href="#i-circle-check"/></svg><span data-t="approve"></span></button><button id="noo" data-t="back"></button></div></dialog>
