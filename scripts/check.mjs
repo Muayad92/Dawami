@@ -9,14 +9,22 @@ const FILE = new URL('../holidays.js', import.meta.url)
 const today = new Date().toISOString().slice(0, 10)
 
 async function fromSite(browser) {
-  const page = await browser.newPage({ locale: 'ar-IQ' })
-  await page.goto(SITE, { waitUntil: 'domcontentloaded', timeout: 60000 })
-  await page.waitForSelector('a[href*="/category/"] h4', { timeout: 60000 })
+  const page = await browser.newPage({ locale: 'ar-IQ', timezoneId: 'Asia/Baghdad' })
+  const res = await page.goto(SITE, { waitUntil: 'domcontentloaded', timeout: 60000 })
+  try {
+    // News cards are links that contain a date
+    await page.waitForFunction(() => [...document.querySelectorAll('a[href*="/category/"]')]
+      .some(a => /\d{4}-\d{2}-\d{2}/.test(a.textContent)), null, { timeout: 60000 })
+  } catch (e) {
+    const seen = await page.evaluate(() => ({ title: document.title, links: document.querySelectorAll('a').length,
+      news: document.querySelectorAll('a[href*="/category/"]').length, text: document.body.innerText.replace(/\s+/g, ' ').slice(0, 300) }))
+    throw new Error(`no news cards, HTTP ${res?.status()}, ${JSON.stringify(seen)}`)
+  }
   await page.waitForTimeout(2000)
-  return page.$$eval('a[href*="/category/"]', as => as.map(a => ({ text: a.innerText, url: a.href })))
-    .then(list => list.map(x => ({ ...x, published: x.text.match(/\d{4}-\d{2}-\d{2}/)?.[0] }))
-      .filter(x => x.published)
-      .map(x => ({ ...x, text: x.text.replace(x.published, ' ') })))
+  const list = await page.$$eval('a[href*="/category/"]', as => as.map(a => ({ text: a.innerText.trim() || a.textContent, url: a.href })))
+  return list.map(x => ({ ...x, published: x.text.match(/\d{4}-\d{2}-\d{2}/)?.[0] }))
+    .filter(x => x.published)
+    .map(x => ({ ...x, text: x.text.replace(x.published, ' ') }))
 }
 
 async function fromTelegram(browser) {
@@ -37,7 +45,7 @@ for (const [name, read] of [['cabinet.iq', fromSite], ['Telegram', fromTelegram]
   try {
     const got = await read(browser)
     if (!got.length) throw new Error('no announcements on the page')
-    console.log(`${name}: read ${got.length} posts`)
+    console.log(`${name}: read ${got.length} posts, newest ${got.map(p => p.published).sort().at(-1)}`)
     posts.push(...got); working++
   } catch (e) { console.log(`::warning::${name} could not be read: ${e.message.split('\n')[0]}`) }
 }
