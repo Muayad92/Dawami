@@ -40,7 +40,7 @@ a{color:#1f56ad}[hidden]{display:none!important}
 .month button{background:none;border-color:transparent;padding:0;width:48px;height:48px}.month button svg{width:28px;height:28px}
 .month button:focus-visible{outline-color:#fff;outline-offset:-4px}
 [dir=rtl] .flip{transform:scaleX(-1)}
-.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:14px 10px 6px}
+.types{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:14px 10px 6px}
 .types button{flex-direction:column;gap:5px;justify-content:flex-start;padding:8px 3px;min-height:86px;font-size:13px;line-height:1.3;border-color:transparent}
 .types i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--c)}
 .types button[aria-pressed=true]{border:2px solid var(--ink);font-weight:600;padding:7px 2px}
@@ -50,7 +50,7 @@ a{color:#1f56ad}[hidden]{display:none!important}
 .day{flex-direction:column;gap:0;min-height:58px;padding:4px 0;border:0;border-bottom:1px solid #fff;border-inline-end:1px solid #fff;border-radius:0;line-height:1.25;background:var(--c,#fff);position:relative}
 .day b{font-size:20px;font-weight:600}.day small{font-size:12px}
 .day:focus-visible{outline-offset:-3px;z-index:1}
-.N{--c:var(--leave)}.S{--c:var(--sick)}.L{--c:var(--course)}.P,.C,.X{--c:var(--trip)}.WH{--c:var(--home)}.T5{--c:var(--work)}
+.N{--c:var(--leave)}.S{--c:var(--sick)}.L{--c:var(--course)}.P,.C{--c:var(--trip)}.WH{--c:var(--home)}.T5{--c:var(--work)}
 .F,.Y{--c:var(--rest);color:#465169}.H{--c:var(--red);color:#fff}
 .today{box-shadow:inset 0 0 0 3px var(--ink)}
 .tot{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:14px 8px 4px}
@@ -68,7 +68,7 @@ dialog h2{font-size:21px;margin-bottom:10px}dialog>.warn{margin-bottom:8px}
 .pick{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;line-height:1.4}.pick input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--ink)}.pick span{display:block}
 .src{display:inline-flex;gap:6px;align-items:center;min-height:32px;justify-self:start}
 .acts{display:flex;gap:8px;margin-top:16px}.acts .main{flex:1}
-@media(min-width:600px){.types{grid-template-columns:repeat(8,minmax(0,1fr))}.types button{font-size:12.5px;min-height:104px}.day{min-height:66px}}
+@media(min-width:600px){.types button{font-size:14px}.day{min-height:66px}}
 </style>
 </head>
 <body>
@@ -78,9 +78,6 @@ dialog h2{font-size:21px;margin-bottom:10px}dialog>.warn{margin-bottom:8px}
 <symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol>
 <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /></symbol>
 <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /> <circle cx="7" cy="17" r="2" /> <path d="M9 17h6" /> <circle cx="17" cy="17" r="2" /></symbol>
-<symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2" /></symbol>
-<symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
-<symbol id="i-hard-hat" viewBox="0 0 24 24"><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5" /> <path d="M14 6a6 6 0 0 1 6 6v3" /> <path d="M4 15v-3a6 6 0 0 1 6-6" /> <rect x="2" y="15" width="20" height="4" rx="1" /></symbol>
 <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
 <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
 <symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /></symbol>
@@ -119,7 +116,7 @@ ar:{app:'دوامي',other:'English',private:'يبقى الملف في هذا ا
  single:'لم تُحسب تلقائياً: ذكرها مصدر واحد فقط. ضع علامة إذا كانت تشملك.',cancelled:'لم تُحسب تلقائياً: يوجد خبر عن إلغائها. ضع علامة إذا كانت تشملك.',limited:'لم تُحسب تلقائياً: الإعلان يخص محافظة أو فئة معينة. ضع علامة إذا كانت تشملك.',
  unread:'إعلان لم يستطع البرنامج تحديد تاريخه. إذا كان يشملك فأضف العطلة يدوياً.',src:'المصادر: ',open:'فتح المصدر',hol:'عطلة رسمية',manual:'عطلة مضافة يدوياً',
  blocked:'هذا اليوم عطلة، ولا تُحسب فيه إجازة أو دورة.',needFile:'اختر ملف التايم شيت أولاً.',badFile:'هذا الملف لا يطابق شكل التايم شيت المعروف.',done:'تم تنزيل الملف. راجعه قبل الإرسال.',fail:'تعذر إنشاء الملف. جرّب اختيار القالب من جديد.',noSave:'لم يستطع المتصفح حفظ التغييرات.',
- N:'إجازة اعتيادية',S:'إجازة مرضية',L:'دورة',P:'موفد إلى بغداد',C:'موفد خارج المحافظة',X:'موفد خارج القطر',WH:'من البيت',T5:'في الموقع',
+ N:'إجازة اعتيادية',S:'إجازة مرضية',L:'دورة',P:'موفد إلى بغداد',C:'موفد خارج المحافظة',WH:'من البيت',T5:'في الموقع',
  months:['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'],
  days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],short:['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت']},
 en:{app:'Dawami',other:'العربية',private:'The file stays in this browser and is never sent anywhere.',noFile:'Choose one of your past timesheets as the template',pick:'Choose file',change:'Change file',
@@ -130,7 +127,7 @@ en:{app:'Dawami',other:'العربية',private:'The file stays in this browser 
  single:'Not counted automatically: only one source reported it. Tick it if it applies to you.',cancelled:'Not counted automatically: there is news that it was cancelled. Tick it if it applies to you.',limited:'Not counted automatically: the announcement covers one province or group. Tick it if it applies to you.',
  unread:'The app could not find the date in this announcement. If it applies to you, add the holiday yourself.',src:'Sources: ',open:'Open source',hol:'Public holiday',manual:'Holiday added by you',
  blocked:'This day is a holiday, so leave or a course does not count on it.',needFile:'Choose your timesheet file first.',badFile:'This file does not match the known timesheet layout.',done:'File downloaded. Check it before you send it.',fail:'The file could not be created. Try choosing the template again.',noSave:'The browser could not save your changes.',
- N:'Annual leave',S:'Sick leave',L:'Course',P:'Mission in Baghdad',C:'Mission outside Basra',X:'Mission abroad',WH:'Work from home',T5:'On site',
+ N:'Annual leave',S:'Sick leave',L:'Course',P:'Mission in Baghdad',C:'Mission outside Basra',WH:'Work from home',T5:'On site',
  months:EN,days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],short:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']}}
 // Same date every year
 const FIXED={'01-01':['رأس السنة الميلادية',"New Year's Day"],'01-06':['عيد الجيش','Army Day'],'03-16':['ذكرى جرائم النظام البائد','Remembrance of the former regime\'s crimes'],'03-21':['نوروز','Nowruz'],'05-01':['عيد العمال','Labour Day'],'10-03':['العيد الوطني','National Day'],'12-10':['يوم النصر','Victory Day']}
@@ -138,8 +135,9 @@ const FIXED={'01-01':['رأس السنة الميلادية',"New Year's Day"],'
 const OCC=[[/أيام السيادة/,'Sovereignty Days'],[/عطلة محلية في البصرة/,'Basra local holiday'],[/(?:وفاة|استشهاد) الرسول/,'Death of the Prophet'],[/النظام البائد/,"Remembrance of the former regime's crimes"],[/الكاظم|موسى بن جعفر/,'Martyrdom of Imam al-Kadhim'],[/ميلاد السيد المسيح|الميلاد المجيد|أعياد الميلاد/,'Christmas'],[/الفطر/,'Eid al-Fitr'],[/الأضحى|الاضحى/,'Eid al-Adha'],[/الغدير/,'Eid al-Ghadir'],[/المولد النبوي|ولادة النبي/,"Prophet's Birthday"],[/السنة الهجرية|العام الهجري/,'Islamic New Year'],[/عاشوراء|العاشر من (?:ال)?محرم/,'Ashura'],[/أربعينية|اربعينية/,'Arbaeen'],[/نوروز/,'Nowruz'],[/عيد الجيش|تأسيس الجيش/,'Army Day'],[/النصر/,'Victory Day'],[/رأس السنة/,"New Year's Day"],[/الأحوال الجوية|الأمطار|الحرارة/,'Weather closure']]
 const SRC={'مجلس الوزراء':'Council of Ministers','قناة الأمانة العامة لمجلس الوزراء':'Council of Ministers channel','محافظة كربلاء (موقع حكومي)':'Karbala Province (government site)','محافظة البصرة':'Basra Province','شفق نيوز':'Shafaq News','وكالة اخر الاخبار':'Last News Agency'}
 // icon, timesheet row, SGC payroll code
-const TYPES={N:['tree-palm',22,'N'],S:['thermometer',22,'S'],L:['graduation-cap',14,'L'],WH:['house',15,'WH'],P:['landmark',17,'P'],C:['car',17,'C'],X:['plane',17,'C'],T5:['hard-hat',14,'T5']}
-const TRIP={P:1,C:1,X:1} // these also cover weekends and holidays
+const TYPES={N:['tree-palm',22,'N'],S:['thermometer',22,'S'],L:['graduation-cap',14,'L'],WH:['',15,'WH'],P:['landmark',17,'P'],C:['car',17,'C'],T5:['',14,'T5']}
+const PICK=['N','S','L','P','C'] // the types a person can choose; WH and T5 are filled in automatically
+const TRIP={P:1,C:1} // these also cover weekends and holidays
 let S={marks:{},ok:{},no:{},manual:{},tpl:null,tplName:'',lang:'ar'}
 try{S=Object.assign(S,JSON.parse(localStorage.getItem('dawami')||'{}'))}catch(e){}
 if(!TXT[S.lang])S.lang='ar'
@@ -164,7 +162,7 @@ const stale=()=>!D.lastCheck||Date.now()-Date.parse(D.lastCheck)>3*864e5
 const WH_FROM='2026-12-03' // Wednesday work-from-home decision
 const normal=k=>wd(k)===3&&k>=WH_FROM?'WH':'T5'
 // The type that applies to a day, or null for a weekend or holiday
-function kind(k){const m=TYPES[S.marks[k]]?S.marks[k]:null
+function kind(k){const m=PICK.includes(S.marks[k])?S.marks[k]:null
  if(TRIP[m])return m
  return[5,6].includes(wd(k))||holiday(k)?null:m||normal(k)}
 const code=k=>{const t=kind(k);return t?TYPES[t][2]:wd(k)===5?'F':wd(k)===6?'Y':'H'}
@@ -180,7 +178,7 @@ function draw(){
  $('ad').setAttribute('aria-label',t('date'));$('an').setAttribute('aria-label',t('occ'));$('an').placeholder=t('occ')
  $('who').textContent=S.tpl?S.tplName:t('noFile');$('pickT').textContent=t(S.tpl?'change':'pick')
  $('title').replaceChildren(t('months')[M-1],el('span',{textContent:Y}))
- $('types').replaceChildren(...Object.entries(TYPES).map(([c,[ic]])=>{const b=el('button',{className:c,onclick(){type=c;draw();$('types').querySelector('[aria-pressed=true]').focus()}},el('i',{},icon(ic)),el('span',{textContent:t(c)}));b.setAttribute('aria-pressed',type===c);return b}))
+ $('types').replaceChildren(...PICK.map(c=>{const ic=TYPES[c][0];const b=el('button',{className:c,onclick(){type=c;draw();$('types').querySelector('[aria-pressed=true]').focus()}},el('i',{},icon(ic)),el('span',{textContent:t(c)}));b.setAttribute('aria-pressed',type===c);return b}))
  const cells=t('short').map(x=>el('span',{textContent:x}))
  let sv=0
  for(let d=1;d<=nDays();d++){const k=key(d),c=code(k);if(rowOf(k)<20)sv++
