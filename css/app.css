@@ -19,7 +19,7 @@
 }
 /* one tint / ink pair per kind of day, used by cells, cards, legend and details */
 .T5{--tint:#e0f3e6;--edge:#c2e3cd;--ink:#1d6638}
-.WH{--tint:#dcebfc;--edge:#bcd6f3;--ink:#1a5795}
+.WH{--tint:var(--card);--edge:#cdd5dc;--ink:#1a5795}
 .F,.Y{--tint:#d5dae0;--edge:#c3cad2;--ink:#4a5663}
 .H{--tint:#f7cbc5;--edge:#eba9a1;--ink:#8c2219}
 .N{--tint:#ffeeb3;--edge:#eed57d;--ink:#775200}
@@ -38,7 +38,7 @@
   color-scheme:dark;
 }
 [data-theme=dark] .T5{--tint:#183728;--edge:#27553b;--ink:#94dfb0}
-[data-theme=dark] .WH{--tint:#17324f;--edge:#28537f;--ink:#a3ccf7}
+[data-theme=dark] .WH{--tint:var(--card);--edge:#40506a;--ink:#a3ccf7}
 [data-theme=dark] :is(.F,.Y){--tint:#364250;--edge:#475564;--ink:#bcc6d0}
 [data-theme=dark] .H{--tint:#5f2d2a;--edge:#8d443e;--ink:#ffbfb8}
 [data-theme=dark] .N{--tint:#4a3b0e;--edge:#715b18;--ink:#f7d970}
@@ -47,6 +47,7 @@
 [data-theme=dark] .P{--tint:#372b60;--edge:#54448c;--ink:#cdbdfc}
 [data-theme=dark] .C{--tint:#283262;--edge:#414e93;--ink:#bac5fb}
 [data-theme=dark] .swatch{background:var(--edge);border-color:var(--ink)}
+.swatch.WH,[data-theme=dark] .swatch.WH{background:none;border-color:var(--line-strong)}
 
 /* ---------- base ---------- */
 *{box-sizing:border-box}
