@@ -1,11 +1,9 @@
-import {chromium} from 'playwright'
-const U=['https://pmo.iq/','https://ina.iq/','https://ina.iq/ar/','https://ina.iq/rss','https://news.imn.iq/','https://news.imn.iq/rss.xml','https://964media.com/feed/','https://964media.com/','https://shafaq.com/ar','https://shafaq.com/ar/rss','http://karbala.gov.iq/news','https://www.non14.net/','https://www.alsumaria.tv/','https://www.lnaiq.com/feed/','https://hathalyoum.net/','https://www.iraq-businessnews.com/feed/']
-const b=await chromium.launch()
-await Promise.all(U.map(async u=>{const p=await b.newPage({locale:'ar-IQ'});try{
- const r=await p.goto(u,{waitUntil:'domcontentloaded',timeout:40000}).catch(async e=>{if(!/Download/.test(e.message))throw e;return null})
- if(!r){console.log('P|',u,'download');return}
- await p.waitForTimeout(6000);const raw=await r.text().catch(()=>''),h=await p.content()
- const all=raw+h
- console.log('P|',u,r.status(),r.headers()['content-type'],(await p.title()).slice(0,60),'len',all.length,'| hits',(all.match(/تعطيل الدوام|عطلة رسمية/g)||[]).length,'|',[...new Set(all.match(/(?:https?:\/\/)?t\.me\/[A-Za-z0-9_+]+|href="[^"]*(?:rss|feed)[^"]*"/g)||[])].slice(0,6).join(' '),'|',(await p.evaluate(()=>document.body?.innerText||'')).replace(/\s+/g,' ').slice(0,120))
-}catch(e){console.log('P|',u,'ERR',e.message.split('\n')[0])}}))
-await b.close()
+const U=['https://shafaq.com/ar?rss=1','https://shafaq.com/ar/'+encodeURIComponent('مجتـمع')+'?rss=1','https://www.non14.net/feed','https://www.non14.net/services/rss','https://www.lnaiq.com/feed/','https://www.lnaiq.com/?s='+encodeURIComponent('تعطيل الدوام')+'&feed=rss2','http://karbala.gov.iq/news']
+for(const u of U)try{const r=await fetch(u,{signal:AbortSignal.timeout(30000)});const t=await r.text()
+const items=t.match(/<item[\s>][\s\S]*?<\/item>/g)||[]
+console.log('P|##',decodeURI(u),r.status,r.headers.get('content-type'),t.length,'items',items.length,(t.match(/<pubDate>[^<]*/g)||[]).filter((_,i,a)=>i==0||i==a.length-1).join(' '))
+const h=items.filter(i=>/تعطيل الدوام|عطلة/.test(i))
+for(const i of h.slice(0,3))console.log('P|',i.replace(/\s+/g,' ').slice(0,900))
+if(!h.length&&items[0])console.log('P| first',items[0].replace(/\s+/g,' ').slice(0,500))
+if(!items.length){const k=t.search(/تعطيل الدوام/);console.log('P| html',t.slice(Math.max(0,k-900),k+900).replace(/\s+/g,' '))}
+}catch(e){console.log('P|##',u,'ERR',e.message,e.cause?.code)}

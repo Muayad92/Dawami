@@ -45,6 +45,9 @@ for (const [name, read] of [['cabinet.iq', fromSite], ['Telegram', fromTelegram]
   try {
     const got = await read(browser)
     if (!got.length) throw new Error('no announcements on the page')
+    const newest = got.map(p => p.published).sort().at(-1)
+    // A channel that stopped posting must not count as a successful check
+    if (Date.parse(today) - Date.parse(newest) > 14 * 864e5) { posts.push(...got); throw new Error(`out of date, newest post ${newest}`) }
     console.log(`${name}: read ${got.length} posts, newest ${got.map(p => p.published).sort().at(-1)}`)
     posts.push(...got); working++
   } catch (e) { console.log(`::warning::${name} could not be read: ${e.message.split('\n')[0]}`) }
