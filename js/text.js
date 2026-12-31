@@ -28,8 +28,8 @@ const TEXT = {
     done: 'تم تنزيل الملف. راجعه قبل الإرسال.', fail: 'تعذر إنشاء الملف. جرّب اختيار القالب من جديد.', noSave: 'لم يستطع المتصفح حفظ التغييرات.',
     // day types: full name, then the short name used inside a calendar cell
     N: ['إجازة اعتيادية', 'اعتيادية'], S: ['إجازة مرضية', 'مرضية'], L: ['دورة', 'دورة'], P: ['موفد إلى بغداد', 'بغداد'], C: ['موفد خارج المحافظة', 'خارج المحافظة'],
-    WH: ['عمل من البيت', 'من البيت'], T5: ['يوم عمل', ''], F: ['الجمعة', 'عطلة أسبوعية'], Y: ['السبت', 'عطلة أسبوعية'], H: ['عطلة رسمية', 'عطلة رسمية'], weekend: 'الجمعة والسبت',
-    count: { work: 'T5', home: 'WH', course: 'دورة', mission: 'إيفاد', weekend: 'أسبوعية', holiday: 'رسمية', leave: 'إجازة' },
+    WH: ['عمل من البيت', 'من البيت'], T5: ['في المكتب', 'في المكتب'], F: ['الجمعة', 'عطلة أسبوعية'], Y: ['السبت', 'عطلة أسبوعية'], H: ['عطلة رسمية', 'عطلة رسمية'], weekend: 'الجمعة والسبت',
+    count: { work: 'في المكتب', home: 'من البيت', course: 'دورة', mission: 'إيفاد', weekend: 'أسبوعية', holiday: 'رسمية', leave: 'إجازة' },
     months: ['كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران', 'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني', 'كانون الأول'],
     days: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'], short: ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'],
   },
@@ -51,8 +51,8 @@ const TEXT = {
     blocked: 'This day is a holiday, so leave or a course does not count on it.', needFile: 'Choose your timesheet file first.', badFile: 'This file does not match the known timesheet layout.',
     done: 'File downloaded. Check it before you send it.', fail: 'The file could not be created. Try choosing the template again.', noSave: 'The browser could not save your changes.',
     N: ['Annual leave', 'Annual'], S: ['Sick leave', 'Sick'], L: ['Course', 'Course'], P: ['Mission in Baghdad', 'Baghdad'], C: ['Mission outside Basra', 'Outside Basra'],
-    WH: ['Work from home', 'Home'], T5: ['Working day', ''], F: ['Friday', 'Weekend'], Y: ['Saturday', 'Weekend'], H: ['Official holiday', 'Holiday'], weekend: 'Weekend',
-    count: { work: 'T5', home: 'WH', course: 'course', mission: 'mission', weekend: 'weekend', holiday: 'holiday', leave: 'leave' },
+    WH: ['Work from home', 'Home'], T5: ['In Office', 'In Office'], F: ['Friday', 'Weekend'], Y: ['Saturday', 'Weekend'], H: ['Official holiday', 'Holiday'], weekend: 'Weekend',
+    count: { work: 'in office', home: 'home', course: 'course', mission: 'mission', weekend: 'weekend', holiday: 'holiday', leave: 'leave' },
     months: MONTHS_EN, days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], short: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
   },
 }
