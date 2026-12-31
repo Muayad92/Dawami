@@ -1,5 +1,5 @@
 // Interface text in both languages.
-const VERSION = { number: '2.0', date: '2026-12-31' } // change both with every release
+const VERSION = { number: '2.1', date: '2026-12-31' } // change both with every release
 const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
 const TEXT = {
@@ -10,17 +10,17 @@ const TEXT = {
     empNo: 'رقم الموظف', igg: 'IGG', project: 'المشروع', private: 'يبقى الملف في هذا المتصفح فقط، ولا يُرسل إلى أي مكان.',
     // calendar
     prev: 'الشهر السابق', next: 'الشهر التالي', today: 'اليوم', month: 'الشهر', year: 'السنة', kinds: 'نوع الإجازة',
-    hint: 'اختر نوعاً ثم اضغط على اليوم. اضغط مرة ثانية للإلغاء.', hintNone: 'لم تختر نوعاً. الضغط على اليوم يعرض تفاصيله فقط.', legend: 'دليل الألوان',
+    hint: 'اضغط على اليوم ثم أكّد، أو اضغط عليه مرتين.', hintNone: 'لتسجيل إجازة، اختر نوعها أولاً.', askAdd: 'تسجيل {type}؟', askRemove: 'إزالة {type}؟', confirm: 'تأكيد', cancel: 'إلغاء', legend: 'دليل الألوان',
     // day details
     code: 'الرمز', row: 'الصف في التايم شيت', remove: 'إزالة الإجازة', pickDay: 'اضغط على أي يوم لعرض تفاصيله.', announcement: 'نص الإعلان',
     rows: { 14: 'دوام في البصرة', 15: 'عمل من البيت', 17: 'مهمة', 21: 'عطلة نهاية الأسبوع / رسمية', 22: 'إجازة' },
     // statistics
-    work: 'أيام العمل', off: 'أيام بدون عمل', all: 'مجموع الأيام', allNote: 'أيام الشهر', finish: 'تنزيل Excel', finishNote: 'تراجع العطل أولاً، ثم يُنزَّل الملف.',
+    work: 'أيام العمل', off: 'أيام بدون عمل', all: 'مجموع الأيام', allNote: 'أيام الشهر', finish: 'تنزيل Excel', finishNote: 'تراجع الإجازات والعطل قبل التنزيل.',
     // holidays
     monthHol: 'العطل الرسمية', none: 'لا توجد عطل مسجلة في هذا الشهر.', addTitle: 'إدارة العطل', addHelp: 'أضف عطلة وصلكم بها كتاب رسمي.', add: 'إضافة عطلة', date: 'تاريخ العطلة', occ: 'المناسبة', del: 'حذف',
     never: 'الفحص التلقائي لم يعمل بعد. تأكد من العطل بنفسك.', stopped: 'الفحص التلقائي متوقف. قارن العطل بإعلانات مجلس الوزراء.', last: 'آخر فحص: ',
     // monthly review
-    rev: 'مراجعة عطل ', early: 'الشهر لم ينتهِ بعد، وقد تُعلن عطلة جديدة قبل نهايته.', approve: 'موافقة وتنزيل', back: 'رجوع',
+    rev: 'مراجعة شهر ', revLeave: 'إجازاتك وإيفاداتك', revLeaveNone: 'لم تسجل أي إجازة أو إيفاد في هذا الشهر.', revLeaveHelp: 'هذه الأيام ستنزل في ملف الإكسل. أزل العلامة عن أي يوم سُجّل سهواً.', revHol: 'العطل الرسمية', early: 'الشهر لم ينتهِ بعد، وقد تُعلن عطلة جديدة قبل نهايته.', approve: 'موافقة وتنزيل', back: 'رجوع',
     single: 'لم تُحسب تلقائياً: ذكرها مصدر واحد فقط. ضع علامة إذا كانت تشملك.', cancelled: 'لم تُحسب تلقائياً: يوجد خبر عن إلغائها. ضع علامة إذا كانت تشملك.', limited: 'لم تُحسب تلقائياً: الإعلان يخص محافظة أو فئة معينة. ضع علامة إذا كانت تشملك.',
     notCounted: 'عطلة غير محسوبة. تستطيع اعتمادها في مراجعة نهاية الشهر.',
     unread: 'إعلان لم يستطع البرنامج تحديد تاريخه. إذا كان يشملك فأضف العطلة يدوياً.', src: 'المصادر: ', open: 'فتح المصدر', hol: 'عطلة رسمية', manual: 'عطلة مضافة يدوياً',
@@ -39,13 +39,13 @@ const TEXT = {
     employee: 'Employee', version: 'Version', noFile: 'No file yet', noFileHelp: 'Choose one of your past timesheets as the template.', pick: 'Choose file', change: 'Change file',
     empNo: 'Employee no.', igg: 'IGG', project: 'Project', private: 'The file stays in this browser and is never sent anywhere.',
     prev: 'Previous month', next: 'Next month', today: 'Today', month: 'Month', year: 'Year', kinds: 'Leave type',
-    hint: 'Choose a type, then select a day. Select it again to undo.', hintNone: 'No type chosen. Selecting a day only shows its details.', legend: 'Color guide',
+    hint: 'Select a day and confirm, or double-click it.', hintNone: 'To record leave, choose its type first.', askAdd: 'Record {type}?', askRemove: 'Remove {type}?', confirm: 'Confirm', cancel: 'Cancel', legend: 'Color guide',
     code: 'Code', row: 'Timesheet row', remove: 'Remove leave', pickDay: 'Select any day to see its details.', announcement: 'Announcement',
     rows: { 14: 'Service day in Basrah', 15: 'Work from home', 17: 'Mission trip', 21: 'Weekend / public holiday', 22: 'Leave' },
-    work: 'Working days', off: 'Days off', all: 'Total days', allNote: 'Days in the month', finish: 'Export to Excel', finishNote: 'You review the holidays before it downloads.',
+    work: 'Working days', off: 'Days off', all: 'Total days', allNote: 'Days in the month', finish: 'Export to Excel', finishNote: 'You review leave and holidays first.',
     monthHol: 'Official holidays', none: 'No holidays recorded this month.', addTitle: 'Holiday management', addHelp: 'Add a holiday you received an official letter for.', add: 'Add holiday', date: 'Holiday date', occ: 'Occasion', del: 'Delete',
     never: 'The automatic check has not run yet. Confirm the holidays yourself.', stopped: 'The automatic check has stopped. Compare the holidays with Council of Ministers announcements.', last: 'Last checked: ',
-    rev: 'Review holidays: ', early: 'The month is not over yet. A new holiday may still be announced.', approve: 'Approve and download', back: 'Back',
+    rev: 'Review ', revLeave: 'Your leave and missions', revLeaveNone: 'You recorded no leave or missions this month.', revLeaveHelp: 'These days go into the Excel file. Untick any day recorded by mistake.', revHol: 'Official holidays', early: 'The month is not over yet. A new holiday may still be announced.', approve: 'Approve and download', back: 'Back',
     single: 'Not counted automatically: only one source reported it. Tick it if it applies to you.', cancelled: 'Not counted automatically: there is news that it was cancelled. Tick it if it applies to you.', limited: 'Not counted automatically: the announcement covers one province or group. Tick it if it applies to you.',
     notCounted: 'This holiday is not counted. You can accept it in the month-end review.',
     unread: 'The app could not find the date in this announcement. If it applies to you, add the holiday yourself.', src: 'Sources: ', open: 'Open source', hol: 'Public holiday', manual: 'Holiday added by you',

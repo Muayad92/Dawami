@@ -2,7 +2,8 @@
 const $ = id => document.getElementById(id)
 const now = new Date(), TODAY = dateKey(now.getFullYear(), now.getMonth() + 1, now.getDate())
 let year = now.getFullYear(), month = now.getMonth() + 1
-let tool = 'N'          // the active leave type, or null to only look at days
+let tool = null         // the active leave type; none at first, so a click cannot record leave by accident
+let pending = null      // the day waiting for the person to confirm
 let selected = TODAY    // the day shown in the details panel
 let employee = null     // read from the timesheet, never stored separately
 
@@ -91,11 +92,12 @@ function drawCalendar(keys) {
   const cells = keys.map((k, i) => {
     const type = dayType(k), code = dayCode(k), hol = holiday(k), waiting = !hol && !state.no[k] && !isWeekend(k) && announced(k)
     const label = !type && hol && code === 'H' ? hol : t(type || code)[1]
+    const ask = k === pending ? (state.lang === 'ar' ? '؟' : '?') : '' // not recorded yet
     const cell = el('button', {
-      type: 'button', className: ['day', type || code, k === TODAY && 'today', k === selected && 'selected', waiting && 'waiting'].filter(Boolean).join(' '),
+      type: 'button', className: ['day', type || code, k === TODAY && 'today', k === selected && 'selected', k === pending && `pending ${tool}`, waiting && 'waiting'].filter(Boolean).join(' '),
       data: { day: k }, title: !type && hol ? hol : '',
       aria: { label: comma([longDate(k), type ? t(type)[0] : hol || t('weekend'), code]), pressed: k === selected },
-    }, el('span', { className: 'number', textContent: i + 1 }), el('span', { className: 'code', textContent: code }), el('span', { className: 'label', textContent: label }))
+    }, el('span', { className: 'number', textContent: i + 1 }), el('span', { className: 'code', textContent: ask ? TYPES[tool][2] + ask : code }), el('span', { className: 'label', textContent: ask ? t(tool)[1] + ask : label }))
     if (k === TODAY) cell.setAttribute('aria-current', 'date')
     if (i === 0) cell.style.gridColumnStart = weekday(k) + 1
     return cell
@@ -105,8 +107,17 @@ function drawCalendar(keys) {
 
 function drawDetails() {
   const box = $('details'), k = selected
-  box.parentElement.classList.remove('special')
+  box.parentElement.classList.remove('special', 'asking')
   if (!k || !k.startsWith(dateKey(year, month, 1).slice(0, 7))) return box.replaceChildren(el('p', { className: 'muted', textContent: t('pickDay') }))
+  box.parentElement.classList.toggle('asking', !!pending)
+  if (pending) {
+    box.parentElement.classList.add('special')
+    const question = t(state.marks[k] === tool ? 'askRemove' : 'askAdd').replace('{type}', t(tool)[0])
+    return box.replaceChildren(
+      el('span', { className: `type-icon ${tool}` }, icon(TYPES[tool][0])),
+      el('div', { className: 'details-main' }, el('strong', { textContent: question }), el('span', { className: 'muted', textContent: longDate(k) })),
+      el('div', { className: 'answers' }, el('button', { type: 'button', className: 'button primary', data: { answer: 'yes' }, textContent: t('confirm') }), el('button', { type: 'button', className: 'button', data: { answer: 'no' }, textContent: t('cancel') })))
+  }
   const type = dayType(k), code = dayCode(k), hol = holiday(k), item = announced(k)
   box.parentElement.classList.toggle('special', PICK.includes(type) || !!hol || !!item)
   const name = type ? t(type)[0] : hol || t(code)[0]
@@ -160,6 +171,7 @@ function goTo(y, m) {
   if (m < 1) { m = 12; y-- }
   if (m > 12) { m = 1; y++ }
   year = y; month = m
+  pending = null
   selected = TODAY.startsWith(dateKey(y, m, 1).slice(0, 7)) ? TODAY : null
   say(''); draw()
 }
@@ -181,20 +193,24 @@ $('types').onclick = e => {
   const b = e.target.closest('[data-type]')
   if (!b) return
   tool = tool === b.dataset.type ? null : b.dataset.type
-  drawTypes(monthKeys()); $('types').querySelector(`[data-type="${b.dataset.type}"]`).focus()
+  pending = null; say(''); draw(); $('types').querySelector(`[data-type="${b.dataset.type}"]`).focus()
 }
 
+// The first click only asks. A second click on the same day (a double-click), or the Confirm button, records it.
 function clickDay(k) {
   selected = k
-  let message = ''
-  if (tool) {
-    if (state.marks[k] === tool) delete state.marks[k]
-    else if (!TRIP[tool] && (isWeekend(k) || holiday(k))) { if (state.marks[k]) delete state.marks[k]; else message = 'blocked' }
-    else state.marks[k] = tool
-    save()
-  }
-  say(message); draw(); focusDay(k)
+  if (pending === k) return answer(true)
+  const blocked = tool && !TRIP[tool] && state.marks[k] !== tool && (isWeekend(k) || holiday(k))
+  pending = tool && !blocked ? k : null
+  say(blocked ? 'blocked' : ''); draw(); focusDay(k)
 }
+function answer(yes) {
+  const k = pending
+  if (yes) { if (state.marks[k] === tool) delete state.marks[k]; else state.marks[k] = tool; save() }
+  pending = null
+  draw(); focusDay(k)
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && pending) answer(false) })
 const focusDay = k => { const b = $('calendar').querySelector(`[data-day="${k}"]`); if (b) b.focus({ preventScroll: true }) }
 $('calendar').onclick = e => { const b = e.target.closest('[data-day]'); if (b) clickDay(b.dataset.day) }
 $('calendar').onkeydown = e => {
@@ -204,7 +220,7 @@ $('calendar').onkeydown = e => {
   e.preventDefault()
   focusDay(dateKey(year, month, parts(b.dataset.day)[2] + move))
 }
-$('details').onclick = e => { const b = e.target.closest('[data-remove]'); if (b) { delete state.marks[b.dataset.remove]; save(); draw(); focusDay(b.dataset.remove) } }
+$('details').onclick = e => { const a = e.target.closest('[data-answer]'); if (a) return answer(a.dataset.answer === 'yes'); const b = e.target.closest('[data-remove]'); if (b) { delete state.marks[b.dataset.remove]; save(); draw(); focusDay(b.dataset.remove) } }
 
 $('holidays').onclick = e => { const b = e.target.closest('[data-delete]'); if (b) { delete state.manual[b.dataset.delete]; save(); draw() } }
 $('addHoliday').onsubmit = e => {
@@ -239,12 +255,17 @@ function openReview() {
       ...(details ? [arabicText(i.text), el('p', { className: 'muted', textContent: sourceNames(i) }), sourceLink(i)] : []))
   })
   for (const u of HOLIDAYS.unread || []) if (u.published >= keys[0] && u.published <= keys.at(-1)) rows.push(el('div', { className: 'review-row' }, warning(t('unread')), arabicText(u.text)))
+  const leave = keys.filter(k => PICK.includes(dayType(k))).map(k => el('label', { className: 'leave-row' },
+    el('input', { type: 'checkbox', checked: true, data: { leave: k } }), el('span', { className: `type-icon ${dayType(k)}` }, icon(TYPES[dayType(k)][0])),
+    el('span', {}, el('b', { textContent: t(dayType(k))[0] }), el('span', { className: 'muted', textContent: longDate(k) }))))
+  $('reviewLeave').replaceChildren(el('h3', { textContent: t('revLeave') }), el('p', { className: 'muted', textContent: t(leave.length ? 'revLeaveHelp' : 'revLeaveNone') }), ...leave, el('h3', { textContent: t('revHol') }))
   $('reviewTitle').textContent = `${t('rev')}${t('months')[month - 1]} ${year}`
   $('reviewWarnings').replaceChildren(...[TODAY < keys.at(-1) && warning(t('early')), checkIsStale() && warning(t('stopped'))].filter(Boolean))
   $('reviewList').replaceChildren(...(rows.length ? rows : [el('p', { textContent: t('none') })]))
   $('review').showModal(); $('reviewBody').scrollTop = 0
 }
 function acceptReview() {
+  for (const c of $('reviewLeave').querySelectorAll('input')) if (!c.checked) delete state.marks[c.dataset.leave]
   for (const c of $('reviewList').querySelectorAll('input')) {
     const k = c.dataset.day, i = announced(k)
     if (c.checked) { delete state.no[k]; if (i && i.review) state.ok[k] = 1 } else if (holiday(k)) { state.no[k] = 1; delete state.ok[k] }
