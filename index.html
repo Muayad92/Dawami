@@ -3,69 +3,160 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>دوامي</title>
+<meta name="theme-color" content="#c4202b">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon-180.png"><link rel="manifest" href="assets/app.webmanifest">
 <style>
-:root{--ink:#16302b;--mute:#5b6f6a;--line:#d5dfdc;--bg:#f3f6f5;--card:#fff;--main:#0b6b57;--warn:#8a4b00;--warnbg:#fff3dc;color-scheme:light}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",Tahoma,Arial,sans-serif}
-main{max-width:680px;margin:0 auto;padding:20px 14px 48px}
-h1{font-size:28px;margin:0}h2{font-size:18px;margin:0 0 10px}
-.sub{color:var(--mute);margin:0 0 16px}section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
-button,input,.file{font:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 14px}
-button,.file{cursor:pointer}button:focus-visible,input:focus-visible,.file:focus-within{outline:3px solid #7cc4b3;outline-offset:1px}
-.primary{background:var(--main);color:#fff;border-color:var(--main);font-weight:600}
-.file{display:inline-flex;align-items:center}.file input{position:absolute;opacity:0;width:1px;height:1px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.between{justify-content:space-between}
-.types{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.types button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal span{text-align:center;font-size:13px;color:var(--mute)}
-.day{padding:4px 0;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25}
-.day b{font-size:16px}.day small{font-size:12px;font-weight:600}
-.F,.Y{background:#e9eeec;color:#4c5d59}.H{background:#ffe2b8;border-color:#e0a955}.WH{background:#dcebfa;border-color:#9fc2e4}
-.N,.S{background:#f9d9d9;border-color:#dc9d9d}.P,.C{background:#e6dcf7;border-color:#b9a1de}.L{background:#d5f0da;border-color:#95cba0}
-dialog{border:0;border-radius:14px;padding:18px;width:min(560px,calc(100vw - 24px));max-height:88vh;color:var(--ink)}dialog::backdrop{background:#0b1f1b99}
-.pick{display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:44px;cursor:pointer}.pick input{width:22px;height:22px;min-height:0;accent-color:var(--main)}
-[hidden]{display:none!important}
-.warn{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:10px 12px;margin:0 0 10px}
-.item{border-top:1px solid var(--line);padding:12px 0}.item p{margin:2px 0 8px}.item:first-child{border:0}
-.mute{color:var(--mute);font-size:14px}.tot{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0 0}#msg{margin:10px 0 0;font-weight:600}a{color:var(--main)}
+@font-face{font-family:Alexandria;src:url(assets/alexandria-arabic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Alexandria;src:url(assets/alexandria-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Plex;src:url(assets/plex-arabic-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Plex;src:url(assets/plex-arabic-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Plex;src:url(assets/plex-latin-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Plex;src:url(assets/plex-latin-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+:root{--ink:#14213d;--mute:#53607a;--line:#c9d2e0;--ground:#e6ebf2;--paper:#fff;--red:#c4202b;--leave:#ffd98a;--sick:#f7c3d0;--course:#bfe5cb;--trip:#d6ccf4;--home:#cbe2fa;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.6 Plex,"Segoe UI",Tahoma,sans-serif}
+main{max-width:620px;margin:0 auto;padding:14px 12px 48px}
+h1,h2,.day b{font-family:Alexandria,Plex,sans-serif}
+h2{font-size:18px;font-weight:600;line-height:1.4;margin:0}
+p{margin:0}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button,input,.btn{font:inherit;color:inherit;min-height:44px}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:6px;background:var(--paper);padding:6px 14px;cursor:pointer}
+input{border:1px solid #8b97ac;border-radius:6px;background:var(--paper);padding:6px 12px}
+button:focus-visible,input:focus-visible,.btn:focus-within,a:focus-visible{outline:3px solid #2f6fd0;outline-offset:2px}
+.main{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+a{color:#1f56ad}[hidden]{display:none!important}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.top img{width:44px;height:44px}.top h1{font-size:24px;font-weight:700;line-height:1.3;margin:0}
+.top button{margin-inline-start:auto;background:none;border-color:#9aa7bd}
+.file{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:0 4px 14px}
+.file>div{flex:1;min-width:190px}.file input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.small{font-size:14px;color:var(--mute)}
+/* The month: a sheet of a printed wall calendar */
+.sheet{background:var(--paper);border-radius:4px 4px 14px 14px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 5px 0 -2px #fff,0 6px 0 -2px var(--line)}
+.month{background:var(--red);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 8px}
+.month h2{font-size:clamp(24px,7.4vw,34px);font-weight:700;text-align:center;line-height:1.25}
+.month h2 span{display:block;font-size:16px;font-weight:500}
+.month button{background:none;border-color:transparent;padding:0;width:48px;height:48px}.month button svg{width:28px;height:28px}
+.month button:focus-visible{outline-color:#fff;outline-offset:-4px}
+[dir=rtl] .flip{transform:scaleX(-1)}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:14px 10px 6px}
+.types button{flex-direction:column;gap:5px;justify-content:flex-start;padding:8px 3px;min-height:86px;font-size:13px;line-height:1.3;border-color:transparent}
+.types i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--c)}
+.types button[aria-pressed=true]{border:2px solid var(--ink);font-weight:600;padding:7px 2px}
+.hint{padding:4px 14px 12px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line)}
+.cal>span{text-align:center;font-size:12.5px;color:var(--mute);padding:7px 0;border-bottom:1px solid var(--line)}
+.day{flex-direction:column;gap:0;min-height:58px;padding:4px 0;border:0;border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);border-radius:0;line-height:1.25;background:var(--c,#fff);position:relative}
+.day b{font-size:20px;font-weight:600}.day small{font-size:12px}
+.day:focus-visible{outline-offset:-3px;z-index:1}
+.N{--c:var(--leave)}.S{--c:var(--sick)}.L{--c:var(--course)}.P,.C,.X{--c:var(--trip)}.WH{--c:var(--home)}.T5{--c:#fff}.types .T5{--c:var(--ground)}
+.F,.Y{--c:#f0f3f7;color:#5a6780}.H{--c:var(--red);color:#fff}
+.today{box-shadow:inset 0 0 0 3px var(--ink)}
+.tot{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:14px 8px 4px}
+.tot b{display:block;font-family:Alexandria,Plex,sans-serif;font-size:20px;font-weight:600;line-height:1.3}
+.end{padding:12px 14px 18px}.end button{width:100%;min-height:52px}#msg{position:fixed;z-index:5;inset-inline:12px;bottom:max(14px,env(safe-area-inset-bottom));max-width:480px;margin:0 auto;padding:12px 16px;border-radius:8px;background:var(--ink);color:#fff;font-weight:600;text-align:center;box-shadow:0 0 0 2px #fff}#msg:empty{display:none}
+.part{padding:26px 4px 0}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.part .item b{color:var(--red)}
+form{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}form input[type=date]{flex:1 1 150px;min-width:0}form #an{flex:2 1 170px;min-width:0}
+.warn{display:flex;gap:9px;background:#fff0d2;color:#6f3d00;border-radius:6px;padding:9px 12px;font-size:15px;line-height:1.5}
+#check{margin-top:12px}
+dialog{border:0;border-radius:10px;padding:18px;width:min(560px,calc(100vw - 20px));max-height:90vh;color:var(--ink)}dialog::backdrop{background:#0d1629b3}
+dialog h2{font-size:21px;margin-bottom:10px}dialog>.warn{margin-bottom:8px}
+.rev{padding:12px 0;border-bottom:1px solid var(--line);display:grid;gap:6px}
+.pick{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;line-height:1.4}.pick input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--ink)}.pick span{display:block}
+.src{display:inline-flex;gap:6px;align-items:center;min-height:32px;justify-self:start}
+.acts{display:flex;gap:8px;margin-top:16px}.acts .main{flex:1}
+@media(min-width:600px){.types{grid-template-columns:repeat(8,minmax(0,1fr))}.types button{font-size:12.5px;min-height:104px}.day{min-height:66px}}
 </style>
 </head>
-<body><main>
-<h1>دوامي</h1><p class="sub">تايم شيت شهري مع عطل العراق الرسمية</p>
-<section><h2>ملفك</h2><div class="row between"><div id="who"></div><label class="file">اختيار ملف التايم شيت<input id="tpl" type="file" accept=".xlsx"></label></div>
-<p class="mute">يبقى الملف في هذا المتصفح فقط، ولا يُرسل إلى أي مكان.</p></section>
-<section><div class="row between" style="margin-bottom:12px"><button id="prev">الشهر السابق</button><h2 id="title" style="margin:0" aria-live="polite"></h2><button id="next">الشهر التالي</button></div>
-<div class="types" id="types" role="group" aria-label="نوع اليوم"></div><div class="cal" id="cal"></div>
-<div class="tot" id="tot"></div><p class="mute">اختر النوع ثم اضغط على اليوم. اضغط مرة ثانية للإلغاء.</p>
-<button class="primary" id="go" style="width:100%">إنهاء الشهر وتنزيل Excel</button><p id="msg" role="status"></p></section>
-<section><h2>إضافة عطلة يدوياً</h2><form class="row" id="add"><input type="date" id="ad" required aria-label="تاريخ العطلة"><input id="an" placeholder="المناسبة" aria-label="المناسبة" style="flex:1;min-width:120px"><button>إضافة</button></form>
-<h2 style="margin-top:18px">عطل هذا الشهر</h2><div id="list"></div><p class="mute" id="check"></p></section>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- Icons: Lucide, ISC License -->
+<symbol id="i-tree-palm" viewBox="0 0 24 24"><path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4" /> <path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3" /> <path d="M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35" /> <path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14" /></symbol>
+<symbol id="i-thermometer" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0" /></symbol>
+<symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol>
+<symbol id="i-landmark" viewBox="0 0 24 24"><path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /> <circle cx="7" cy="17" r="2" /> <path d="M9 17h6" /> <circle cx="17" cy="17" r="2" /></symbol>
+<symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2" /></symbol>
+<symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+<symbol id="i-hard-hat" viewBox="0 0 24 24"><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5" /> <path d="M14 6a6 6 0 0 1 6 6v3" /> <path d="M4 15v-3a6 6 0 0 1 6-6" /> <rect x="2" y="15" width="20" height="4" rx="1" /></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /></symbol>
+<symbol id="i-file-spreadsheet" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M8 13h2" /> <path d="M14 13h2" /> <path d="M8 17h2" /> <path d="M14 17h2" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol>
+<symbol id="i-calendar-plus" viewBox="0 0 24 24"><path d="M16 18h6" /> <path d="M16 2v3" /> <path d="M19 15v6" /> <path d="M21 11.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3" /> <path d="M3 9h18" /> <path d="M8 2v3" /></symbol>
+<symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol>
+<symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol>
+</svg>
+<main>
+<header class="top"><img src="assets/icon.svg" alt=""><h1 data-t="app"></h1><button id="lang"><svg class="i" aria-hidden="true"><use href="#i-languages"/></svg><span></span></button></header>
+<div class="file"><svg class="i" aria-hidden="true"><use href="#i-file-spreadsheet"/></svg><div><b id="who"></b><p class="small" data-t="private"></p></div><label class="btn"><span id="pickT"></span><input id="tpl" type="file" accept=".xlsx"></label></div>
+<section class="sheet">
+<div class="month"><button id="prev"><svg class="i flip" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><h2 id="title" aria-live="polite"></h2><button id="next"><svg class="i flip" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+<div class="types" id="types" role="group"></div><p class="small hint" data-t="hint"></p>
+<div class="cal" id="cal"></div><div class="tot" id="tot"></div>
+<div class="end"><button class="main" id="go"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-t="finish"></span></button><p id="msg" role="status"></p></div>
+</section>
+<section class="part"><h2 data-t="monthHol"></h2><div id="list"></div><div id="check"></div></section>
+<section class="part"><h2 data-t="addTitle"></h2><form id="add"><input type="date" id="ad" required><input id="an"><button><svg class="i" aria-hidden="true"><use href="#i-calendar-plus"/></svg><span data-t="add"></span></button></form></section>
 </main>
-<dialog id="dlg" aria-labelledby="revT"><h2 id="revT"></h2>
-<p class="warn" id="early">الشهر لم ينتهِ بعد، وقد تُعلن عطلة جديدة قبل نهايته.</p>
-<p class="warn" id="stale">الفحص التلقائي لا يعمل. قارن العطل بإعلانات مجلس الوزراء.</p>
-<div id="rev"></div><div class="row" style="margin-top:12px"><button class="primary" id="yes">موافقة وتنزيل</button><button id="noo">رجوع</button></div></dialog>
+<dialog id="dlg" aria-labelledby="revT"><h2 id="revT"></h2><div id="warns"></div><div id="rev"></div>
+<div class="acts"><button class="main" id="yes"><svg class="i" aria-hidden="true"><use href="#i-circle-check"/></svg><span data-t="approve"></span></button><button id="noo" data-t="back"></button></div></dialog>
 <script src="lib/jszip.min.js"></script><script>document.write('<script src="holidays.js?t='+Date.now()+'"><\/script>')</script>
 <script>
 const $=id=>document.getElementById(id), D=window.HOLIDAYS||{items:[],unread:[]}
-const AR=['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول']
 const EN=['January','February','March','April','May','June','July','August','September','October','November','December']
+const TXT={
+ar:{app:'دوامي',other:'English',private:'يبقى الملف في هذا المتصفح فقط، ولا يُرسل إلى أي مكان.',noFile:'اختر تايم شيت سابقاً لك ليكون القالب',pick:'اختيار ملف',change:'تغيير الملف',
+ prev:'الشهر السابق',next:'الشهر التالي',kinds:'نوع اليوم',hint:'اختر النوع ثم اضغط على اليوم. اضغط مرة ثانية للإلغاء.',finish:'إنهاء الشهر وتنزيل Excel',
+ work:'أيام العمل',off:'بدون عمل',all:'المجموع',monthHol:'عطل هذا الشهر',none:'لا توجد عطل مسجلة في هذا الشهر.',addTitle:'إضافة عطلة يدوياً',add:'إضافة',date:'تاريخ العطلة',occ:'المناسبة',del:'حذف',
+ never:'الفحص التلقائي لم يعمل بعد. تأكد من العطل بنفسك.',stopped:'الفحص التلقائي متوقف. قارن العطل بإعلانات مجلس الوزراء.',last:'آخر فحص للإعلانات: ',
+ rev:'مراجعة عطل ',early:'الشهر لم ينتهِ بعد، وقد تُعلن عطلة جديدة قبل نهايته.',approve:'موافقة وتنزيل',back:'رجوع',
+ single:'لم تُحسب تلقائياً: ذكرها مصدر واحد فقط. ضع علامة إذا كانت تشملك.',cancelled:'لم تُحسب تلقائياً: يوجد خبر عن إلغائها. ضع علامة إذا كانت تشملك.',limited:'لم تُحسب تلقائياً: الإعلان يخص محافظة أو فئة معينة. ضع علامة إذا كانت تشملك.',
+ unread:'إعلان لم يستطع البرنامج تحديد تاريخه. إذا كان يشملك فأضف العطلة يدوياً.',src:'المصادر: ',open:'فتح المصدر',hol:'عطلة رسمية',manual:'عطلة مضافة يدوياً',
+ blocked:'هذا اليوم عطلة، ولا تُحسب فيه إجازة أو دورة.',needFile:'اختر ملف التايم شيت أولاً.',badFile:'هذا الملف لا يطابق شكل التايم شيت المعروف.',done:'تم تنزيل الملف. راجعه قبل الإرسال.',fail:'تعذر إنشاء الملف. جرّب اختيار القالب من جديد.',noSave:'لم يستطع المتصفح حفظ التغييرات.',
+ N:'إجازة اعتيادية',S:'إجازة مرضية',L:'دورة',P:'موفد إلى بغداد',C:'موفد خارج المحافظة',X:'موفد خارج القطر',WH:'من البيت',T5:'في الموقع',
+ months:['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'],
+ days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],short:['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت']},
+en:{app:'Dawami',other:'العربية',private:'The file stays in this browser and is never sent anywhere.',noFile:'Choose one of your past timesheets as the template',pick:'Choose file',change:'Change file',
+ prev:'Previous month',next:'Next month',kinds:'Type of day',hint:'Choose a type, then tap a day. Tap again to undo.',finish:'Finish month and download Excel',
+ work:'Working days',off:'Days off',all:'Total',monthHol:'Holidays this month',none:'No holidays recorded this month.',addTitle:'Add a holiday yourself',add:'Add',date:'Holiday date',occ:'Occasion',del:'Delete',
+ never:'The automatic check has not run yet. Confirm the holidays yourself.',stopped:'The automatic check has stopped. Compare the holidays with Council of Ministers announcements.',last:'Announcements last checked: ',
+ rev:'Review holidays: ',early:'The month is not over yet. A new holiday may still be announced.',approve:'Approve and download',back:'Back',
+ single:'Not counted automatically: only one source reported it. Tick it if it applies to you.',cancelled:'Not counted automatically: there is news that it was cancelled. Tick it if it applies to you.',limited:'Not counted automatically: the announcement covers one province or group. Tick it if it applies to you.',
+ unread:'The app could not find the date in this announcement. If it applies to you, add the holiday yourself.',src:'Sources: ',open:'Open source',hol:'Public holiday',manual:'Holiday added by you',
+ blocked:'This day is a holiday, so leave or a course does not count on it.',needFile:'Choose your timesheet file first.',badFile:'This file does not match the known timesheet layout.',done:'File downloaded. Check it before you send it.',fail:'The file could not be created. Try choosing the template again.',noSave:'The browser could not save your changes.',
+ N:'Annual leave',S:'Sick leave',L:'Course',P:'Mission in Baghdad',C:'Mission outside Basra',X:'Mission abroad',WH:'Work from home',T5:'On site',
+ months:EN,days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],short:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']}}
 // Same date every year
-const FIXED={'01-01':'رأس السنة الميلادية','01-06':'عيد الجيش','03-16':'ذكرى جرائم النظام البائد','03-21':'نوروز','05-01':'عيد العمال','10-03':'العيد الوطني','12-10':'يوم النصر'}
-// name, timesheet row, SGC payroll code
-const TYPES={N:['إجازة اعتيادية',22,'N'],S:['إجازة مرضية',22,'S'],L:['دورة',14,'L'],P:['موفد إلى بغداد',17,'P'],C:['موفد خارج المحافظة',17,'C'],X:['موفد خارج القطر',17,'C'],WH:['من البيت',15,'WH'],T5:['في الموقع',14,'T5']}
+const FIXED={'01-01':['رأس السنة الميلادية',"New Year's Day"],'01-06':['عيد الجيش','Army Day'],'03-16':['ذكرى جرائم النظام البائد','Remembrance of the former regime\'s crimes'],'03-21':['نوروز','Nowruz'],'05-01':['عيد العمال','Labour Day'],'10-03':['العيد الوطني','National Day'],'12-10':['يوم النصر','Victory Day']}
+// English names for announced occasions
+const OCC=[[/الكاظم|موسى بن جعفر/,'Martyrdom of Imam al-Kadhim'],[/ميلاد السيد المسيح|الميلاد المجيد|أعياد الميلاد/,'Christmas'],[/الفطر/,'Eid al-Fitr'],[/الأضحى|الاضحى/,'Eid al-Adha'],[/الغدير/,'Eid al-Ghadir'],[/المولد النبوي|ولادة النبي/,"Prophet's Birthday"],[/السنة الهجرية|العام الهجري/,'Islamic New Year'],[/عاشوراء|العاشر من (?:ال)?محرم/,'Ashura'],[/أربعينية|اربعينية/,'Arbaeen'],[/نوروز/,'Nowruz'],[/عيد الجيش|تأسيس الجيش/,'Army Day'],[/النصر/,'Victory Day'],[/رأس السنة/,"New Year's Day"],[/الأحوال الجوية|الأمطار|الحرارة/,'Weather closure']]
+const SRC={'مجلس الوزراء':'Council of Ministers','قناة الأمانة العامة لمجلس الوزراء':'Council of Ministers channel','محافظة كربلاء (موقع حكومي)':'Karbala Province (government site)','شفق نيوز':'Shafaq News','وكالة اخر الاخبار':'Last News Agency'}
+// icon, timesheet row, SGC payroll code
+const TYPES={N:['tree-palm',22,'N'],S:['thermometer',22,'S'],L:['graduation-cap',14,'L'],WH:['house',15,'WH'],P:['landmark',17,'P'],C:['car',17,'C'],X:['plane',17,'C'],T5:['hard-hat',14,'T5']}
 const TRIP={P:1,C:1,X:1} // these also cover weekends and holidays
-let S={marks:{},ok:{},no:{},manual:{},tpl:null,tplName:''}
+let S={marks:{},ok:{},no:{},manual:{},tpl:null,tplName:'',lang:'ar'}
 try{S=Object.assign(S,JSON.parse(localStorage.getItem('dawami')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('dawami',JSON.stringify(S))}catch(e){say('لم يستطع المتصفح حفظ التغييرات.')}}
-const say=t=>$('msg').textContent=t
+if(!TXT[S.lang])S.lang='ar'
+const t=k=>TXT[S.lang][k]
+const save=()=>{try{localStorage.setItem('dawami',JSON.stringify(S))}catch(e){say('noSave')}}
+let msg='',gone;const say=k=>{msg=k;$('msg').textContent=k?t(k):'';clearTimeout(gone);if(k)gone=setTimeout(()=>say(''),7000)}
 const now=new Date();let Y=now.getFullYear(),M=now.getMonth()+1,type='N'
 const key=(d,m=M,y=Y)=>`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`
+const TODAY=key(now.getDate(),now.getMonth()+1,now.getFullYear())
 const nDays=()=>new Date(Y,M,0).getDate()
 const wd=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c).getDay()}
-const nice=k=>{const[a,b,c]=k.split('-').map(Number);return['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][wd(k)]+` ${c} ${AR[b-1]} ${a}`}
+const nice=k=>{const[a,b,c]=k.split('-').map(Number);return`${t('days')[wd(k)]} ${c} ${t('months')[b-1]} ${a}`}
 const item=k=>D.items.find(i=>i.date===k)
-const nameOf=k=>{if(S.manual[k])return S.manual[k];if(FIXED[k.slice(5)])return FIXED[k.slice(5)]
- const i=item(k);if(!i)return'عطلة رسمية'
- const m=i.text.match(/(?:بمناسبة|لمناسبة|تزامن[اًا]* مع)\s+(?:إحياء\s+)?([^،.,؛(]{3,70})/);return i.name||(m?m[1].trim():'عطلة رسمية')}
+const nameOf=k=>{const en=S.lang==='en',f=FIXED[k.slice(5)];if(S.manual[k])return S.manual[k]===TXT.ar.manual?t('manual'):S.manual[k];if(f)return f[en?1:0]
+ const i=item(k);if(!i)return t('hol')
+ if(en)return(OCC.find(o=>o[0].test((i.name||'')+' '+i.text))||[0,t('hol')])[1]
+ const m=i.text.match(/(?:بمناسبة|لمناسبة|تزامن[اًا]* مع)\s+(?:إحياء\s+)?([^،.,؛(]{3,70})/);return i.name||(m?m[1].trim():t('hol'))}
 // National announcements count by themselves. Limited ones (i.review) wait for the monthly review.
 function holiday(k){if(S.no[k])return null;const i=item(k)
  return S.manual[k]||FIXED[k.slice(5)]||(i&&(!i.review||S.ok[k]))?nameOf(k):null}
@@ -79,46 +170,55 @@ function kind(k){const m=TYPES[S.marks[k]]?S.marks[k]:null
 const code=k=>{const t=kind(k);return t?TYPES[t][2]:wd(k)===5?'F':wd(k)===6?'Y':'H'}
 const rowOf=k=>{const t=kind(k);return t?TYPES[t][1]:21}
 const el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e}
+const icon=n=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS('http://www.w3.org/2000/svg','use');s.setAttribute('class','i');s.setAttribute('aria-hidden','true');u.setAttribute('href','#i-'+n);s.append(u);return s}
+const warn=x=>el('p',{className:'warn'},icon('triangle-alert'),el('span',{textContent:x}))
 function draw(){
- $('who').replaceChildren(S.tpl?el('b',{textContent:S.tplName}):'اختر ملف تايم شيت سابقاً لك ليكون القالب')
- $('title').textContent=`${AR[M-1]} ${Y}`
- $('types').replaceChildren(...Object.entries(TYPES).map(([c,[n]])=>{const b=el('button',{textContent:n,onclick(){type=c;draw()}});b.setAttribute('aria-pressed',type===c);return b}))
- const cells=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'].map(t=>el('span',{textContent:t}))
+ const h=document.documentElement;h.lang=S.lang;h.dir=S.lang==='ar'?'rtl':'ltr';document.title=t('app')
+ for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t)
+ const L2=$('lang').querySelector('span');L2.textContent=t('other');L2.lang=S.lang==='ar'?'en':'ar'
+ $('prev').setAttribute('aria-label',t('prev'));$('next').setAttribute('aria-label',t('next'));$('types').setAttribute('aria-label',t('kinds'))
+ $('ad').setAttribute('aria-label',t('date'));$('an').setAttribute('aria-label',t('occ'));$('an').placeholder=t('occ')
+ $('who').textContent=S.tpl?S.tplName:t('noFile');$('pickT').textContent=t(S.tpl?'change':'pick')
+ $('title').replaceChildren(t('months')[M-1],el('span',{textContent:Y}))
+ $('types').replaceChildren(...Object.entries(TYPES).map(([c,[ic]])=>{const b=el('button',{className:c,onclick(){type=c;draw();$('types').querySelector('[aria-pressed=true]').focus()}},el('i',{},icon(ic)),el('span',{textContent:t(c)}));b.setAttribute('aria-pressed',type===c);return b}))
+ const cells=t('short').map(x=>el('span',{textContent:x}))
  let sv=0
  for(let d=1;d<=nDays();d++){const k=key(d),c=code(k);if(rowOf(k)<20)sv++
-  const b=el('button',{className:'day '+c,title:holiday(k)||'',onclick(){
+  const b=el('button',{className:'day '+(kind(k)||c)+(k===TODAY?' today':''),title:holiday(k)||'',onclick(){
    const w=wd(k)
    if(S.marks[k]===type)delete S.marks[k]
-   else if(!TRIP[type]&&(w===5||w===6||holiday(k))){if(S.marks[k])delete S.marks[k];else return say('هذا اليوم عطلة، ولا تُحسب فيه إجازة أو دورة.')}
+   else if(!TRIP[type]&&(w===5||w===6||holiday(k))){if(S.marks[k])delete S.marks[k];else return say('blocked')}
    else S.marks[k]=type
-   say('');save();draw()}},el('b',{textContent:d}),el('small',{textContent:c}))
-  const m=S.marks[k];b.setAttribute('aria-label',`${nice(k)}، ${c}${m&&TYPES[m]?'، '+TYPES[m][0]:''}`);if(d===1)b.style.gridColumnStart=wd(k)+1;cells.push(b)}
+   say('');save();draw();$('cal').querySelectorAll('button')[d-1].focus()}},el('b',{textContent:d}),el('small',{textContent:c}))
+  const q=kind(k);b.setAttribute('aria-label',[nice(k),q?t(q):holiday(k),c].filter(Boolean).join(S.lang==='ar'?'، ':', '));if(d===1)b.style.gridColumnStart=wd(k)+1;cells.push(b)}
  $('cal').replaceChildren(...cells)
- $('tot').replaceChildren(el('span',{textContent:`أيام العمل: ${sv}`}),el('span',{textContent:`أيام بدون عمل: ${nDays()-sv}`}),el('span',{textContent:`المجموع: ${nDays()}`}))
+ $('tot').replaceChildren(...[['work',sv],['off',nDays()-sv],['all',nDays()]].map(([a,n])=>el('div',{className:'small'},el('b',{textContent:n}),t(a))))
  const L=[];for(let d=1;d<=nDays();d++){const k=key(d);if(!holiday(k))continue
-  L.push(el('div',{className:'item row between'},el('span',{textContent:`${nice(k)}: ${nameOf(k)}`}),...(S.manual[k]?[el('button',{textContent:'حذف',onclick(){delete S.manual[k];save();draw()}})]:[])))}
- $('list').replaceChildren(...(L.length?L:[el('p',{className:'mute',textContent:'لا توجد عطل مسجلة.'})]))
- $('check').className=stale()?'warn':'mute'
- $('check').textContent=!D.lastCheck?'الفحص التلقائي لم يعمل بعد. تأكد من العطل بنفسك.':(stale()?'الفحص التلقائي متوقف. تأكد من العطل بنفسك. ':'')+'آخر فحص للإعلانات: '+new Date(D.lastCheck).toLocaleString('ar-IQ')
+  L.push(el('div',{className:'item'},el('div',{},el('b',{textContent:nameOf(k)}),el('p',{className:'small',textContent:nice(k)})),...(S.manual[k]?[el('button',{onclick(){delete S.manual[k];save();draw()}},icon('trash-2'),t('del'))]:[])))}
+ $('list').replaceChildren(...(L.length?L:[el('p',{className:'small',textContent:t('none')})]))
+ const at=D.lastCheck&&t('last')+new Date(D.lastCheck).toLocaleString(S.lang==='ar'?'ar-IQ-u-nu-latn':'en-GB',{dateStyle:'medium',timeStyle:'short'})
+ $('check').replaceChildren(...(stale()?[warn(t(D.lastCheck?'stopped':'never'))]:[]),...(at?[el('p',{className:'small',textContent:at})]:[]))
+ if(msg)say(msg)
 }
+$('lang').onclick=()=>{S.lang=S.lang==='ar'?'en':'ar';save();draw()}
 const step=n=>{M+=n;if(M<1){M=12;Y--}if(M>12){M=1;Y++}say('');draw()}
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1)
-$('add').onsubmit=e=>{e.preventDefault();const k=$('ad').value;S.manual[k]=$('an').value.trim()||'عطلة مضافة يدوياً';delete S.no[k];[Y,M]=k.split('-').map(Number);save();e.target.reset();draw()}
+$('add').onsubmit=e=>{e.preventDefault();const k=$('ad').value;S.manual[k]=$('an').value.trim()||TXT.ar.manual;delete S.no[k];[Y,M]=k.split('-').map(Number);save();e.target.reset();draw()}
 // One review for the whole month, just before the file is created
 function review(){
- const rows=[]
+ const rows=[],arabic=x=>{const p=el('p',{className:'small',textContent:x,lang:'ar',dir:'rtl'});return p}
  for(let d=1;d<=nDays();d++){const k=key(d),w=wd(k),i=item(k);if(w===5||w===6||!(holiday(k)||S.no[k]||i))continue
   const c=el('input',{type:'checkbox',checked:!!holiday(k)});c.dataset.k=k
-  rows.push(el('div',{className:'item'},el('label',{className:'pick'},c,el('b',{textContent:nice(k)}),el('span',{textContent:nameOf(k)})),
-   ...(i&&i.review?[el('p',{className:'warn',textContent:'لم تُحسب تلقائياً: '+({single:'ذكرها مصدر واحد فقط.',cancelled:'يوجد خبر عن إلغائها.'}[i.why]||'الإعلان يخص محافظة أو فئة معينة.')+' ضع علامة إذا كانت تشملك.'})]:[]),
-   ...(i&&!S.manual[k]&&!FIXED[k.slice(5)]?[el('p',{className:'mute',textContent:i.text}),...(i.sources&&i.sources.length?[el('p',{className:'mute',textContent:'المصادر: '+i.sources.map(x=>x.name).join('، ')})]:[]),el('a',{href:/^https?:/.test(i.source||'')?i.source:'https://cabinet.iq/ar',target:'_blank',rel:'noopener',textContent:'فتح المصدر'})]:[])))}
- for(const u of(D.unread||[]))if(u.published>=key(1)&&u.published<=key(nDays()))rows.push(el('div',{className:'item'},el('p',{className:'warn',textContent:'إعلان لم يستطع البرنامج تحديد تاريخه. إذا كان يشملك فأضف العطلة يدوياً.'}),el('p',{textContent:u.text})))
- const last=key(nDays()),today=key(now.getDate(),now.getMonth()+1,now.getFullYear())
- $('revT').textContent=`مراجعة عطل ${AR[M-1]} ${Y}`
- $('early').hidden=today>=last
- $('stale').hidden=!stale()
- $('rev').replaceChildren(...(rows.length?rows:[el('p',{textContent:'لا توجد عطل رسمية مسجلة في هذا الشهر.'})]))
- $('dlg').showModal()}
+  const more=i&&!S.manual[k]&&!FIXED[k.slice(5)]
+  rows.push(el('div',{className:'rev'},el('label',{className:'pick'},c,el('span',{},el('b',{textContent:nameOf(k)}),el('span',{className:'small',textContent:nice(k)}))),
+   ...(i&&i.review?[warn(t(i.why)||t('limited'))]:[]),
+   ...(more?[arabic(i.text),...(i.sources&&i.sources.length?[el('p',{className:'small',textContent:t('src')+i.sources.map(x=>S.lang==='en'?SRC[x.name]||x.name:x.name).join(S.lang==='ar'?'، ':', ')})]:[]),
+    el('a',{className:'src',href:/^https?:/.test(i.source||'')?i.source:'https://cabinet.iq/ar',target:'_blank',rel:'noopener'},t('open'),icon('external-link'))]:[])))}
+ for(const u of(D.unread||[]))if(u.published>=key(1)&&u.published<=key(nDays()))rows.push(el('div',{className:'rev'},warn(t('unread')),arabic(u.text)))
+ $('revT').textContent=t('rev')+`${t('months')[M-1]} ${Y}`
+ $('warns').replaceChildren(...(TODAY<key(nDays())?[warn(t('early'))]:[]),...(stale()?[warn(t('stopped'))]:[]))
+ $('rev').replaceChildren(...(rows.length?rows:[el('p',{textContent:t('none')})]))
+ $('dlg').showModal();$('dlg').scrollTop=0}
 function accept(){for(const c of $('rev').querySelectorAll('input')){const k=c.dataset.k,i=item(k)
   if(c.checked){delete S.no[k];if(i&&i.review)S.ok[k]=1}else if(holiday(k)){S.no[k]=1;delete S.ok[k]}}
  save();draw()}
@@ -135,7 +235,7 @@ $('tpl').onchange=async e=>{const f=e.target.files[0];if(!f)return
   const w=await open64(b)
   if(!/Basrah/.test(w.get('A14'))||!/Work from home/i.test(w.get('A15'))||!/SGC coding/.test(w.get('A26')))throw 0
   S.tpl=b;S.tplName=w.get('C9')||f.name;save();say('');draw()
- }catch(x){say('هذا الملف لا يطابق شكل التايم شيت المعروف.')}e.target.value=''}
+ }catch(x){say('badFile')}e.target.value=''}
 async function build(){
  const w=await open64(S.tpl),{doc,cells}=w
  const put=(r,v)=>{const c=cells[r];if(!c){if(v==='')return;throw Error('missing '+r)};const f=[...c.children].find(x=>x.localName==='f')
@@ -171,10 +271,10 @@ async function build(){
  if(added)for(const d of wb.getElementsByTagNameNS(NS,'definedName'))if(d.getAttribute('name')==='_xlnm.Print_Area')d.textContent=d.textContent.replace(/\$(\d+)$/,(_,r)=>'$'+(+r+1))
  w.z.file('xl/workbook.xml',new XMLSerializer().serializeToString(wb))
  return w.z.generateAsync({type:'blob',compression:'DEFLATE',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
-$('go').onclick=()=>S.tpl?review():say('اختر ملف التايم شيت أولاً.')
+$('go').onclick=()=>S.tpl?review():say('needFile')
 $('noo').onclick=()=>$('dlg').close()
 $('yes').onclick=async()=>{accept();$('dlg').close()
- try{const u=URL.createObjectURL(await build());el('a',{href:u,download:`${S.tplName.replace(/[^\p{L}\d ._-]/gu,'')} Timesheet ${EN[M-1]} ${Y}.xlsx`}).click();setTimeout(()=>URL.revokeObjectURL(u),6e4);say('تم تنزيل الملف. راجعه قبل الإرسال.')}
- catch(e){console.error(e);say('تعذر إنشاء الملف. جرّب اختيار القالب من جديد.')}}
+ try{const u=URL.createObjectURL(await build());el('a',{href:u,download:`${S.tplName.replace(/[^\p{L}\d ._-]/gu,'')} Timesheet ${EN[M-1]} ${Y}.xlsx`}).click();setTimeout(()=>URL.revokeObjectURL(u),6e4);say('done')}
+ catch(e){console.error(e);say('fail')}}
 draw()
 </script></body></html>
