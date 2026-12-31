@@ -49,6 +49,8 @@ function drawText() {
   if (!THEMES[state.theme]) state.theme = 'auto'
   $('theme').title = t('theme')[state.theme]; $('theme').setAttribute('aria-label', t('theme')[state.theme]); $('theme').replaceChildren(icon(THEMES[state.theme]))
   $('occasion').placeholder = t('occ')
+  const [y, m, d] = parts(VERSION.date)
+  $('version').textContent = `${t('version')} ${VERSION.number} (${d} ${t('months')[m - 1]} ${y})`
   if (messageKey) say(messageKey)
 }
 

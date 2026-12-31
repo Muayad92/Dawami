@@ -18,7 +18,7 @@ function applyTheme(choice) {
 }
 try { applyTheme(JSON.parse(localStorage.getItem('dawami') || '{}').theme) } catch { applyTheme() }
 </script>
-<link rel="stylesheet" href="css/app.css?v=5">
+<link rel="stylesheet" href="css/app.css?v=2.0">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- Icons: Phosphor duotone, MIT License -->
@@ -103,6 +103,7 @@ try { applyTheme(JSON.parse(localStorage.getItem('dawami') || '{}').theme) } cat
       <button class="button"><span data-t="add"></span></button>
     </form>
   </section>
+  <footer class="version" id="version"></footer>
 </div>
 
 <dialog id="review" aria-labelledby="reviewTitle">
@@ -114,9 +115,9 @@ try { applyTheme(JSON.parse(localStorage.getItem('dawami') || '{}').theme) } cat
 
 <script src="lib/jszip.min.js"></script>
 <script>document.write('<script src="holidays.js?t=' + Date.now() + '"><\/script>')</script>
-<script src="js/text.js?v=5"></script>
-<script src="js/rules.js?v=5"></script>
-<script src="js/excel.js?v=5"></script>
-<script src="js/app.js?v=5"></script>
+<script src="js/text.js?v=2.0"></script>
+<script src="js/rules.js?v=2.0"></script>
+<script src="js/excel.js?v=2.0"></script>
+<script src="js/app.js?v=2.0"></script>
 </body>
 </html>

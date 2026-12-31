@@ -1,11 +1,12 @@
 // Interface text in both languages.
+const VERSION = { number: '2.0', date: '2026-12-31' } // change both with every release
 const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
 const TEXT = {
   ar: {
     app: 'دوامي', tagline: 'الدوام والإجازات', other: 'English', switchTo: 'Switch to English', theme: { auto: 'المظهر: تلقائي حسب الجهاز', light: 'المظهر: نهاري', dark: 'المظهر: ليلي' },
     // employee
-    employee: 'الموظف', noFile: 'لا يوجد ملف بعد', noFileHelp: 'اختر تايم شيت سابقاً لك ليكون القالب.', pick: 'اختيار ملف', change: 'تغيير الملف',
+    employee: 'الموظف', version: 'الإصدار', noFile: 'لا يوجد ملف بعد', noFileHelp: 'اختر تايم شيت سابقاً لك ليكون القالب.', pick: 'اختيار ملف', change: 'تغيير الملف',
     empNo: 'رقم الموظف', igg: 'IGG', project: 'المشروع', private: 'يبقى الملف في هذا المتصفح فقط، ولا يُرسل إلى أي مكان.',
     // calendar
     prev: 'الشهر السابق', next: 'الشهر التالي', today: 'اليوم', month: 'الشهر', year: 'السنة', kinds: 'نوع الإجازة',
@@ -35,7 +36,7 @@ const TEXT = {
   },
   en: {
     app: 'Dawami', tagline: 'Attendance & leave', other: 'العربية', switchTo: 'التبديل إلى العربية', theme: { auto: 'Theme: automatic, follows your device', light: 'Theme: day', dark: 'Theme: night' },
-    employee: 'Employee', noFile: 'No file yet', noFileHelp: 'Choose one of your past timesheets as the template.', pick: 'Choose file', change: 'Change file',
+    employee: 'Employee', version: 'Version', noFile: 'No file yet', noFileHelp: 'Choose one of your past timesheets as the template.', pick: 'Choose file', change: 'Change file',
     empNo: 'Employee no.', igg: 'IGG', project: 'Project', private: 'The file stays in this browser and is never sent anywhere.',
     prev: 'Previous month', next: 'Next month', today: 'Today', month: 'Month', year: 'Year', kinds: 'Leave type',
     hint: 'Choose a type, then select a day. Select it again to undo.', hintNone: 'No type chosen. Selecting a day only shows its details.', legend: 'Color guide',
