@@ -3,7 +3,7 @@ const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July
 
 const TEXT = {
   ar: {
-    app: 'دوامي', tagline: 'الدوام والإجازات', other: 'English', switchTo: 'Switch to English',
+    app: 'دوامي', tagline: 'الدوام والإجازات', other: 'English', switchTo: 'Switch to English', theme: { auto: 'المظهر: تلقائي حسب الجهاز', light: 'المظهر: نهاري', dark: 'المظهر: ليلي' },
     // employee
     employee: 'الموظف', noFile: 'لا يوجد ملف بعد', noFileHelp: 'اختر تايم شيت سابقاً لك ليكون القالب.', pick: 'اختيار ملف', change: 'تغيير الملف',
     empNo: 'رقم الموظف', igg: 'IGG', project: 'المشروع', private: 'يبقى الملف في هذا المتصفح فقط، ولا يُرسل إلى أي مكان.',
@@ -28,13 +28,13 @@ const TEXT = {
     done: 'تم تنزيل الملف. راجعه قبل الإرسال.', fail: 'تعذر إنشاء الملف. جرّب اختيار القالب من جديد.', noSave: 'لم يستطع المتصفح حفظ التغييرات.',
     // day types: full name, then the short name used inside a calendar cell
     N: ['إجازة اعتيادية', 'اعتيادية'], S: ['إجازة مرضية', 'مرضية'], L: ['دورة', 'دورة'], P: ['موفد إلى بغداد', 'بغداد'], C: ['موفد خارج المحافظة', 'خارج المحافظة'],
-    WH: ['عمل من البيت', 'من البيت'], T5: ['دوام في الموقع', 'دوام'], F: ['الجمعة', 'عطلة أسبوعية'], Y: ['السبت', 'عطلة أسبوعية'], H: ['عطلة رسمية', 'عطلة رسمية'], weekend: 'الجمعة والسبت',
-    count: { work: 'الموقع', home: 'البيت', course: 'دورة', mission: 'إيفاد', weekend: 'أسبوعية', holiday: 'رسمية', leave: 'إجازة' },
+    WH: ['عمل من البيت', 'من البيت'], T5: ['يوم عمل', ''], F: ['الجمعة', 'عطلة أسبوعية'], Y: ['السبت', 'عطلة أسبوعية'], H: ['عطلة رسمية', 'عطلة رسمية'], weekend: 'الجمعة والسبت',
+    count: { work: 'T5', home: 'WH', course: 'دورة', mission: 'إيفاد', weekend: 'أسبوعية', holiday: 'رسمية', leave: 'إجازة' },
     months: ['كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران', 'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني', 'كانون الأول'],
     days: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'], short: ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'],
   },
   en: {
-    app: 'Dawami', tagline: 'Attendance & leave', other: 'العربية', switchTo: 'التبديل إلى العربية',
+    app: 'Dawami', tagline: 'Attendance & leave', other: 'العربية', switchTo: 'التبديل إلى العربية', theme: { auto: 'Theme: automatic, follows your device', light: 'Theme: day', dark: 'Theme: night' },
     employee: 'Employee', noFile: 'No file yet', noFileHelp: 'Choose one of your past timesheets as the template.', pick: 'Choose file', change: 'Change file',
     empNo: 'Employee no.', igg: 'IGG', project: 'Project', private: 'The file stays in this browser and is never sent anywhere.',
     prev: 'Previous month', next: 'Next month', today: 'Today', month: 'Month', year: 'Year', kinds: 'Leave type',
@@ -51,8 +51,8 @@ const TEXT = {
     blocked: 'This day is a holiday, so leave or a course does not count on it.', needFile: 'Choose your timesheet file first.', badFile: 'This file does not match the known timesheet layout.',
     done: 'File downloaded. Check it before you send it.', fail: 'The file could not be created. Try choosing the template again.', noSave: 'The browser could not save your changes.',
     N: ['Annual leave', 'Annual'], S: ['Sick leave', 'Sick'], L: ['Course', 'Course'], P: ['Mission in Baghdad', 'Baghdad'], C: ['Mission outside Basra', 'Outside Basra'],
-    WH: ['Work from home', 'Home'], T5: ['On site', 'On site'], F: ['Friday', 'Weekend'], Y: ['Saturday', 'Weekend'], H: ['Official holiday', 'Holiday'], weekend: 'Weekend',
-    count: { work: 'on site', home: 'home', course: 'course', mission: 'mission', weekend: 'weekend', holiday: 'holiday', leave: 'leave' },
+    WH: ['Work from home', 'Home'], T5: ['Working day', ''], F: ['Friday', 'Weekend'], Y: ['Saturday', 'Weekend'], H: ['Official holiday', 'Holiday'], weekend: 'Weekend',
+    count: { work: 'T5', home: 'WH', course: 'course', mission: 'mission', weekend: 'weekend', holiday: 'holiday', leave: 'leave' },
     months: MONTHS_EN, days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], short: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
   },
 }

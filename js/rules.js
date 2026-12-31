@@ -5,13 +5,13 @@ const DAY_MS = 864e5
 // icon, timesheet row, SGC payroll code
 const TYPES = {
   N: ['island', 22, 'N'], S: ['thermometer', 22, 'S'], L: ['graduation-cap', 14, 'L'], P: ['mosque', 17, 'P'], C: ['car-profile', 17, 'C'],
-  WH: ['house-line', 15, 'WH'], T5: ['hard-hat', 14, 'T5'],
+  WH: ['house-line', 15, 'WH'], T5: ['briefcase', 14, 'T5'],
 }
 const PICK = ['N', 'S', 'L', 'P', 'C'] // chosen by the person; WH and T5 are filled in automatically
 const TRIP = { P: 1, C: 1 } // missions also cover weekends and holidays
 const WH_FROM = '2026-12-03' // Wednesday work-from-home decision
 
-const state = { marks: {}, ok: {}, no: {}, manual: {}, tpl: null, tplName: '', lang: 'ar' }
+const state = { marks: {}, ok: {}, no: {}, manual: {}, tpl: null, tplName: '', lang: 'ar', theme: 'auto' }
 try { Object.assign(state, JSON.parse(localStorage.getItem('dawami') || '{}')) } catch { /* start fresh */ }
 if (!TEXT[state.lang]) state.lang = 'ar'
 

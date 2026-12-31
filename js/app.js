@@ -36,6 +36,8 @@ function say(key) {
 }
 function save() { try { localStorage.setItem('dawami', JSON.stringify(state)) } catch { say('noSave') } }
 
+const THEMES = { auto: 'circle-half', light: 'sun', dark: 'moon' }
+
 /* ---------- drawing ---------- */
 function drawText() {
   const root = document.documentElement
@@ -44,6 +46,8 @@ function drawText() {
   for (const e of document.querySelectorAll('[data-label]')) { e.setAttribute('aria-label', t(e.dataset.label)); if (e.tagName === 'BUTTON') e.title = t(e.dataset.label) }
   const other = state.lang === 'ar' ? 'en' : 'ar'
   $('language').lang = other; $('language').title = t('switchTo'); $('languageName').textContent = t('other')
+  if (!THEMES[state.theme]) state.theme = 'auto'
+  $('theme').title = t('theme')[state.theme]; $('theme').setAttribute('aria-label', t('theme')[state.theme]); $('theme').replaceChildren(icon(THEMES[state.theme]))
   $('occasion').placeholder = t('occ')
   if (messageKey) say(messageKey)
 }
@@ -106,7 +110,7 @@ function drawDetails() {
     el('div', { className: 'details-main' }, el('strong', { textContent: name }), el('span', { className: 'muted', textContent: longDate(k) })),
     el('dl', {}, el('div', {}, el('dt', { textContent: t('code') }), el('dd', { textContent: code })), el('div', {}, el('dt', { textContent: t('row') }), el('dd', { textContent: t('rows')[dayRow(k)] }))),
     PICK.includes(type) && el('button', { type: 'button', className: 'button', data: { remove: k } }, icon('trash'), t('remove')),
-    ...(item && !state.manual[k] ? [el('div', { className: 'details-more' }, !hol && !isWeekend(k) && warning(t('notCounted')), arabicText(item.text), el('p', { className: 'muted', textContent: sourceNames(item) }), sourceLink(item))] : []),
+    ...(item && !state.manual[k] ? [el('div', { className: 'details-more' }, !hol && !isWeekend(k) && warning(t('notCounted')), Object.assign(arabicText(item.text), { title: item.text }), el('p', { className: 'muted sources', textContent: sourceNames(item) }), sourceLink(item))] : []),
   ].filter(Boolean))
 }
 
@@ -126,7 +130,7 @@ function drawStatistics(keys) {
 
 function drawLegend() {
   const names = [['T5', t('T5')[0], 'T5'], ['WH', t('WH')[0], 'WH'], ['F', t('weekend'), 'F, Y'], ['H', t('H')[0], 'H'], ...PICK.map(c => [c, t(c)[0], TYPES[c][2]])]
-  $('legend').replaceChildren(...names.map(([c, name, code]) => el('li', {}, el('i', { className: `swatch ${c}` }), name, el('b', { textContent: code }))))
+  $('legend').replaceChildren(...names.map(([c, name, code]) => el('li', {}, el('i', { className: `swatch ${c}` }), el('span', { className: 'full', textContent: name }), el('span', { className: 'brief', textContent: t(c)[1] || name }), el('b', { textContent: code }))))
 }
 
 function drawHolidays(keys) {
@@ -158,6 +162,13 @@ $('today').onclick = () => goTo(now.getFullYear(), now.getMonth() + 1)
 $('month').onchange = e => goTo(year, +e.target.value)
 $('year').onchange = e => goTo(+e.target.value, month)
 $('language').onclick = () => { state.lang = state.lang === 'ar' ? 'en' : 'ar'; save(); draw() }
+
+$('theme').onclick = () => {
+  const order = Object.keys(THEMES)
+  state.theme = order[(order.indexOf(state.theme) + 1) % order.length]
+  applyTheme(state.theme); save(); drawText()
+}
+nightMode.onchange = () => applyTheme(state.theme)
 
 $('types').onclick = e => {
   const b = e.target.closest('[data-type]')
