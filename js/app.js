@@ -116,10 +116,11 @@ function drawDetails() {
 
 function drawStatistics(keys) {
   const group = { T5: 'work', WH: 'home', L: 'course', P: 'mission', C: 'mission', N: 'leave', S: 'leave', F: 'weekend', Y: 'weekend', H: 'holiday' }
+  // the invisible marks keep each "number + code" together in Arabic
   const note = service => {
     const n = {}
     for (const k of keys) if (isService(k) === service) { const g = group[dayType(k) || dayCode(k)]; n[g] = (n[g] || 0) + 1 }
-    return comma(Object.entries(n).map(([g, x]) => `${x} ${t('count')[g]}`))
+    return comma(Object.entries(n).map(([g, x]) => `\u2068${x} ${t('count')[g]}\u2069`))
   }
   const worked = keys.filter(isService).length
   $('statistics').replaceChildren(...[
