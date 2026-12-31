@@ -34,6 +34,7 @@ export function parseAnnouncement(text, published) {
   const n = normalise(text)
   const at = n.search(/تعطيل الدوام|عطلة رسمية/)
   if (at < 0) return null
+  if (/لا صحة|ينفي|تنفي|نفت|نفى|مزيف|شائع|غير صحيح/.test(n)) return null // articles about false news
   let t = n.slice(at)
     .replace(/(?:يستانف|استئناف|يستمر الدوام).*/, ' ') // the day work resumes
     // the cabinet session's own date and the signature date are not holidays
@@ -62,8 +63,8 @@ export function parseAnnouncement(text, published) {
   for (const [, a, b, c] of t.matchAll(/(?<!\d)(\d{1,4})[/-](\d{1,2})[/-](\d{1,4})(?!\d)/g)) {
     if (a.length === 4) add(iso(+a, +b, +c)); else if (c.length === 4) add(iso(+c, +b, +a))
   }
-  // Limited to one city or group, or a denial: a person must look closely
-  const review = /فقط|حصرا|المكون|لابناء|العاصمة|محافظة|الغاء|عدم تعطيل|لا صحة|ينفي|نفت|المدارس|تقليص/.test(n)
-  const cancel = /الغاء|عدم تعطيل|لا صحة/.test(n)
-  return { dates: [...found].sort(), review, cancel }
+  // Limited to one city, region or group: a person must look closely
+  const limited = /فقط|حصرا|المكون|لابناء|العاصمة|محافظة|اقليم|كردستان|كوردستان|المدارس|تقليص/.test(n)
+  const cancel = /الغاء (?:قرار )?(?:تعطيل|التعطيل|عطلة|العطلة)|عدم تعطيل/.test(n)
+  return { dates: [...found].sort(), limited, cancel }
 }

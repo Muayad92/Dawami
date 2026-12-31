@@ -25,10 +25,7 @@ jobs:
       - name: Read official announcements
         id: check
         continue-on-error: true
-        run: |
-          npm install --no-save --no-package-lock playwright@1
-          npx playwright install --with-deps chromium
-          node scripts/check.mjs
+        run: node scripts/check.mjs
       - name: Save the holiday list
         if: steps.check.outcome == 'success'
         run: |

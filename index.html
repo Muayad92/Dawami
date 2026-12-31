@@ -110,8 +110,8 @@ function review(){
  for(let d=1;d<=nDays();d++){const k=key(d),w=wd(k),i=item(k);if(w===5||w===6||!(holiday(k)||S.no[k]||i))continue
   const c=el('input',{type:'checkbox',checked:!!holiday(k)});c.dataset.k=k
   rows.push(el('div',{className:'item'},el('label',{className:'pick'},c,el('b',{textContent:nice(k)}),el('span',{textContent:nameOf(k)})),
-   ...(i&&i.review?[el('p',{className:'warn',textContent:'لم تُحسب تلقائياً: الإعلان يخص محافظة أو فئة معينة، أو فيه إلغاء أو نفي. ضع علامة إذا كان يشملك.'})]:[]),
-   ...(i&&!S.manual[k]&&!FIXED[k.slice(5)]?[el('p',{className:'mute',textContent:i.text}),el('a',{href:/^https:/.test(i.source||'')?i.source:'https://cabinet.iq/ar',target:'_blank',rel:'noopener',textContent:'فتح المصدر'})]:[])))}
+   ...(i&&i.review?[el('p',{className:'warn',textContent:'لم تُحسب تلقائياً: '+({single:'ذكرها مصدر واحد فقط.',cancelled:'يوجد خبر عن إلغائها.'}[i.why]||'الإعلان يخص محافظة أو فئة معينة.')+' ضع علامة إذا كانت تشملك.'})]:[]),
+   ...(i&&!S.manual[k]&&!FIXED[k.slice(5)]?[el('p',{className:'mute',textContent:i.text}),...(i.sources&&i.sources.length?[el('p',{className:'mute',textContent:'المصادر: '+i.sources.map(x=>x.name).join('، ')})]:[]),el('a',{href:/^https?:/.test(i.source||'')?i.source:'https://cabinet.iq/ar',target:'_blank',rel:'noopener',textContent:'فتح المصدر'})]:[])))}
  for(const u of(D.unread||[]))if(u.published>=key(1)&&u.published<=key(nDays()))rows.push(el('div',{className:'item'},el('p',{className:'warn',textContent:'إعلان لم يستطع البرنامج تحديد تاريخه. إذا كان يشملك فأضف العطلة يدوياً.'}),el('p',{textContent:u.text})))
  const last=key(nDays()),today=key(now.getDate(),now.getMonth()+1,now.getFullYear())
  $('revT').textContent=`مراجعة عطل ${AR[M-1]} ${Y}`

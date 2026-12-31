@@ -1,80 +1,92 @@
-// Reads official announcements and adds new holidays to holidays.js.
+// Reads holiday announcements from open sources and updates holidays.js.
+// A holiday counts by itself only when the cabinet's own channel, or two different sources, report it.
 import { readFile, writeFile } from 'node:fs/promises'
-import { chromium } from 'playwright'
 import { parseAnnouncement } from './parse.mjs'
 
-const SITE = process.env.SITE_URL || 'https://cabinet.iq/ar'
-const TELEGRAM = process.env.TELEGRAM_URL || 'https://t.me/s/cabinetmedia'
 const FILE = new URL('../holidays.js', import.meta.url)
-const today = new Date().toISOString().slice(0, 10)
+const DAY = 864e5
+const now = Date.now()
+const headers = { 'user-agent': 'DawamiHolidayCheck/1.0 (+https://github.com/Muayad92/Dawami)', 'accept-language': 'ar' }
 
-async function fromSite(browser) {
-  const page = await browser.newPage({ locale: 'ar-IQ', timezoneId: 'Asia/Baghdad' })
-  const res = await page.goto(SITE, { waitUntil: 'domcontentloaded', timeout: 60000 })
-  try {
-    // News cards are links that contain a date
-    await page.waitForFunction(() => [...document.querySelectorAll('a[href*="/category/"]')]
-      .some(a => /\d{4}-\d{2}-\d{2}/.test(a.textContent)), null, { timeout: 60000 })
-  } catch (e) {
-    const seen = await page.evaluate(() => ({ title: document.title, links: document.querySelectorAll('a').length,
-      news: document.querySelectorAll('a[href*="/category/"]').length, text: document.body.innerText.replace(/\s+/g, ' ').slice(0, 300) }))
-    throw new Error(`no news cards, HTTP ${res?.status()}, ${JSON.stringify(seen)}`)
-  }
-  await page.waitForTimeout(2000)
-  const list = await page.$$eval('a[href*="/category/"]', as => as.map(a => ({ text: a.innerText.trim() || a.textContent, url: a.href })))
-  return list.map(x => ({ ...x, published: x.text.match(/\d{4}-\d{2}-\d{2}/)?.[0] }))
-    .filter(x => x.published)
-    .map(x => ({ ...x, text: x.text.replace(x.published, ' ') }))
-}
+const plain = h => h.replace(/<!\[CDATA\[|\]\]>/g, '')
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ')
+  .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(n)).replace(/&#x([\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+  .replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim()
+const tag = (x, t) => x.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`))?.[1] || ''
+const basraDate = d => new Date(new Date(d).getTime() + 3 * 36e5).toISOString().slice(0, 10)
 
-async function fromTelegram(browser) {
-  const page = await browser.newPage()
-  await page.goto(TELEGRAM, { waitUntil: 'domcontentloaded', timeout: 60000 })
-  await page.waitForSelector('.tgme_widget_message', { timeout: 30000 })
-  return page.$$eval('.tgme_widget_message', ms => ms.map(m => ({
-    text: m.querySelector('.tgme_widget_message_text')?.innerText || '',
-    published: m.querySelector('time[datetime]')?.getAttribute('datetime')?.slice(0, 10),
-    url: m.querySelector('a.tgme_widget_message_date')?.href,
-  }))).then(l => l.filter(x => x.text && x.published))
-}
+const rss = body => (body.match(/<item[\s>][\s\S]*?<\/item>/g) || []).map(x => ({
+  title: plain(tag(x, 'title')), body: plain(tag(x, 'content:encoded') || tag(x, 'description')),
+  url: plain(tag(x, 'link')), published: basraDate(tag(x, 'pubDate')) }))
+const karbala = body => body.split('category-block-item').slice(1).map(x => ({
+  title: plain(tag(x, 'h4')), body: plain(x.match(/<\/h4>\s*<p>([\s\S]*?)<\/p>/)?.[1] || ''),
+  url: 'http://karbala.gov.iq' + (x.match(/href="(\/news\/\d+)"/)?.[1] || '/news'),
+  published: x.match(/(\d{4})\/(\d{2})\/(\d{2})/)?.slice(1).join('-') })).filter(x => x.published)
+const telegram = body => body.split('tgme_widget_message_wrap').slice(1).map(x => ({
+  title: '', body: plain(x.match(/tgme_widget_message_text[^>]*>([\s\S]*?)<\/div>/)?.[1] || ''),
+  url: x.match(/href="(https:\/\/t\.me\/cabinetmedia\/\d+)"/)?.[1] || 'https://t.me/cabinetmedia',
+  published: x.match(/datetime="(\d{4}-\d{2}-\d{2})/)?.[1] })).filter(x => x.published)
 
-const browser = await chromium.launch()
-const posts = []
-let working = 0
-for (const [name, read] of [['cabinet.iq', fromSite], ['Telegram', fromTelegram]]) {
-  try {
-    const got = await read(browser)
-    if (!got.length) throw new Error('no announcements on the page')
-    const newest = got.map(p => p.published).sort().at(-1)
-    // A channel that stopped posting must not count as a successful check
-    if (Date.parse(today) - Date.parse(newest) > 14 * 864e5) { posts.push(...got); throw new Error(`out of date, newest post ${newest}`) }
-    console.log(`${name}: read ${got.length} posts, newest ${got.map(p => p.published).sort().at(-1)}`)
-    posts.push(...got); working++
-  } catch (e) { console.log(`::warning::${name} could not be read: ${e.message.split('\n')[0]}`) }
-}
-await browser.close()
-if (!working) { console.log('::error::No official source could be read.'); process.exit(1) }
+const SOURCES = [
+  { name: 'قناة الأمانة العامة لمجلس الوزراء', urls: ['https://t.me/s/cabinetmedia'], read: telegram, official: true },
+  { name: 'محافظة كربلاء (موقع حكومي)', urls: ['http://karbala.gov.iq/news'], read: karbala },
+  { name: 'شفق نيوز', urls: ['https://shafaq.com/ar?rss=1', 'https://shafaq.com/ar/' + encodeURIComponent('مجتـمع') + '?rss=1'], read: rss },
+  // A search feed: its newest post can be old, so its age says nothing
+  { name: 'وكالة اخر الاخبار', urls: ['https://www.lnaiq.com/?s=' + encodeURIComponent('تعطيل الدوام') + '&feed=rss2'], read: rss, search: true },
+]
+const OFFICIAL = new Set(['مجلس الوزراء', ...SOURCES.filter(s => s.official).map(s => s.name)])
 
 const data = JSON.parse((await readFile(FILE, 'utf8')).replace(/^\s*window\.HOLIDAYS\s*=\s*/, ''))
 const unread = []
-for (const p of posts) {
-  const r = parseAnnouncement(p.text, p.published)
-  if (!r) continue
-  const text = p.text.replace(/اكمل القراءة/g, '').replace(/\s+/g, ' ').trim().slice(0, 400)
-  const recent = Date.parse(today) - Date.parse(p.published) < 14 * 864e5
-  if (!r.dates.length && recent && !unread.some(u => u.url === p.url)) unread.push({ text, source: p.url, published: p.published })
-  for (const date of r.dates) {
-    const known = data.items.find(i => i.date === date)
-    if (known) {
-      if (r.cancel && known.text !== text) Object.assign(known, { text, source: p.url, review: true })
+let working = 0
+for (const s of SOURCES) {
+  const posts = []
+  for (const u of s.urls) {
+    try {
+      const r = await fetch(u, { headers, signal: AbortSignal.timeout(40000) })
+      if (!r.ok) throw new Error('HTTP ' + r.status)
+      const got = s.read(await r.text())
+      if (!got.length) throw new Error('no posts on the page')
+      posts.push(...got)
+    } catch (e) { console.log(`::warning::${s.name}: ${e.message}`) }
+  }
+  if (!posts.length) continue
+  const newest = posts.map(p => p.published).sort().at(-1)
+  const old = !s.search && now - Date.parse(newest) > 14 * DAY
+  console.log(`${s.name}: ${posts.length} posts, newest ${newest}${old ? ' (OUT OF DATE, not counted)' : ''}`)
+  if (!old) working++
+
+  for (const p of posts) {
+    if (now - Date.parse(p.published) > 45 * DAY) continue
+    const text = `${p.title}. ${p.body}`.replace(/^\. /, '').slice(0, 700)
+    const r = parseAnnouncement(text, p.published)
+    if (!r) continue
+    const national = !r.limited && !r.cancel && (s.official || /مجلس الوزراء/.test(text))
+    if (!r.dates.length) {
+      if (national && now - Date.parse(p.published) < 7 * DAY) unread.push({ text: text.slice(0, 400), source: p.url, published: p.published })
       continue
     }
-    data.items.push({ date, text, source: p.url, review: r.review })
-    console.log(`NEW ${date}${r.review ? ' (needs a close look)' : ''}: ${text.slice(0, 90)}`)
+    for (const date of r.dates) {
+      let i = data.items.find(i => i.date === date)
+      if (!i) { i = { date, text: text.slice(0, 400), source: p.url, sources: [] }; data.items.push(i); console.log(`NEW ${date} from ${s.name}: ${text.slice(0, 80)}`) }
+      if (r.cancel) { if (!i.cancelled) Object.assign(i, { cancelled: true, text: text.slice(0, 400), source: p.url }); continue }
+      const seen = i.sources.find(x => x.name === s.name)
+      if (!seen) i.sources.push({ name: s.name, url: p.url, national })
+      else if (national && !seen.national) Object.assign(seen, { url: p.url, national })
+    }
   }
 }
-// The news card can appear without its body text: skip it if the same link was understood elsewhere
-data.unread = unread.filter(u => !data.items.some(i => i.source === u.source))
+for (const i of data.items) {
+  const yes = i.sources.filter(x => x.national)
+  const sure = yes.length > 1 || yes.some(x => OFFICIAL.has(x.name))
+  i.review = !!i.cancelled || !sure
+  i.why = i.cancelled ? 'cancelled' : sure ? undefined : yes.length ? 'single' : 'limited'
+}
 data.items.sort((a, b) => a.date.localeCompare(b.date))
-data.lastCheck = new Date().toISOString()
+// "Next Wednesday" without a date is fine when a source gave the date the same day
+data.unread = unread.filter(u => !data.items.some(i => i.date >= u.published && Date.parse(i.date) - Date.parse(u.published) < 12 * DAY && !i.review))
+const ok = working >= 2
+if (ok) data.lastCheck = new Date().toISOString()
 await writeFile(FILE, 'window.HOLIDAYS = ' + JSON.stringify(data, null, 2) + '\n')
+for (const i of data.items) console.log(`LIST ${i.date} ${i.review ? 'review:' + i.why : 'counted'} [${i.sources.map(x => x.name + (x.national ? '' : '*')).join(' | ')}]`)
+if (!ok) { console.log(`::error::Only ${working} up-to-date source(s) could be read. At least 2 are needed.`); process.exitCode = 1 }
